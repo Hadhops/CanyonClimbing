@@ -140,8 +140,19 @@ function qu_tinymce_formatting( $settings ) {
             'classes' => 'small',
             'wrapper' => false,
         ),
+        array(
+            'title'   => 'Large paragraph',
+            'block'   => 'p',
+            'classes' => 'large-body',
+            'wrapper' => false,
+        ),
     );
     $settings['style_formats'] = json_encode( $style_formats );
+
+    // Preview the custom styles inside the editor as well.
+    $preview_css = '.large-body{font-size:24px;line-height:130%;}';
+    $settings['content_style'] = isset( $settings['content_style'] ) ? $settings['content_style'] . ' ' . $preview_css : $preview_css;
+
     return $settings;
 }
 add_filter( 'tiny_mce_before_init', 'qu_tinymce_formatting' );

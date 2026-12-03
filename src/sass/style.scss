@@ -64,6 +64,17 @@ body{
   }
 }
 
+// Paragraph-level text. Paragraphs styled as labels or headings set their
+// own weight by class, which outranks this.
+p,
+.content-style li{
+  font-weight: 500;
+}
+// Link tile labels are paragraphs but read as titles
+.link-tile p{
+  font-weight: inherit;
+}
+
 .row{
   --bs-gutter-x: 30px;
 }
@@ -189,6 +200,7 @@ h2 strong, h3 strong, h4 strong{
   }
 
 
+// Also "Large paragraph" in the editor's Formats menu (inc/basic-wp-setup.php)
 .large-body{
   font-size: 1.5rem;
   line-height: 130%;
