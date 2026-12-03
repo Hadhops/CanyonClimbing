@@ -18,7 +18,7 @@ $pages = get_sub_field('pages');
                 <div class="row align-items-center justify-content-center">
                 <?php if ($pages): ?>
                     <div class="page-grid">
-                        <?php foreach ($pages as $post): 
+                        <?php foreach ($pages as $page_number => $post): 
                             setup_postdata($post);
 
                             $title = get_the_title();
@@ -29,18 +29,18 @@ $pages = get_sub_field('pages');
                             $thumbnail = canyon_has_photography() ? get_the_post_thumbnail_url($post->ID, 'medium_large') : false;
 
                         ?>
-                            <a href="<?php echo esc_url($link); ?>" class="page-grid__item">
+                            <a href="<?php echo esc_url($link); ?>" class="page-grid__item<?php if (!$thumbnail) echo ' page-grid__item--type'; ?>">
                                 
                                 <?php if ($thumbnail): ?>
                                     <div class="page-grid__image" style="background-image: url('<?php echo esc_url($thumbnail); ?>');"></div>
                                 <?php else: ?>
-                                    <div class="page-grid__image page-grid__image--plain" aria-hidden="true">
-                                        <span class="brand-graphic brand-graphic--cornerstone"></span>
-                                    </div>
+                                    <hr class="type-rule">
+                                    <p class="page-grid__index"><?= canyon_index($page_number + 1); ?></p>
                                 <?php endif; ?>
 
                                 <div class="page-grid__content">
                                     <h3 class="page-grid__title"><?php echo esc_html($title); ?></h3>
+                                    <?php if (!$thumbnail): ?><span class="type-arrow" aria-hidden="true"></span><?php endif; ?>
                                     <!--<p class="page-grid__excerpt"><?php echo esc_html($subHeading); ?></p>-->
                                 </div>
 

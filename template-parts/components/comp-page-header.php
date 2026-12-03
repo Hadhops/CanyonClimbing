@@ -50,6 +50,44 @@ if($is_small_header) $section_class .= ' page-header--plain';
 if($is_wide_header) $section_class .= ' page-header--wide';
 if($is_centered_header) $section_class .= ' page-header--centered';
 
+
+/*
+Typographic header (image-free design, see inc/photography.php)
+*/
+if(!canyon_has_photography()):
+
+    $site_name = get_bloginfo('name');
+    $parent_id = wp_get_post_parent_id(get_the_ID());
+
+    if(is_front_page()):
+        $eyebrow = 'Welcome to ' . $site_name;
+    elseif(is_singular() && $parent_id && !is_home()):
+        $eyebrow = get_the_title($parent_id);
+    else:
+        $eyebrow = $site_name;
+    endif;
+
+    $type_class = 'type-header';
+    if($is_small_header) $type_class .= ' type-header--small';
+    if(is_front_page()) $type_class .= ' type-header--home';
+    ?>
+
+    <section class="<?= $type_class; ?>">
+        <div class="container">
+            <p class="eyebrow"><?= esc_html($eyebrow); ?></p>
+            <hr class="type-rule">
+            <h1 class="type-header__title"><?= $title; ?></h1>
+            <?php $subHeading = get_field('sub_heading');
+            if($subHeading): ?>
+                <p class="type-header__sub"><?= $subHeading; ?></p>
+            <?php endif; ?>
+            <hr class="type-rule type-header__rule-bottom">
+        </div>
+    </section>
+
+    <?php return;
+endif;
+
 ?>
 
 <section class="<?= $section_class; ?>">

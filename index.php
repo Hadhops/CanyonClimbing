@@ -25,7 +25,7 @@ get_header();
 									/* Start the Loop */
 									while ( have_posts() ) : the_post();  
 
-									get_template_part( 'template-parts/components/comp', 'news-tile');
+									get_template_part( 'template-parts/components/comp', 'news-tile', array( 'index' => $wp_query->current_post + 1 ) );
 
 									endwhile;
 

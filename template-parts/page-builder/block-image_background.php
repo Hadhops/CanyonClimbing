@@ -40,15 +40,13 @@ $popover_content = get_sub_field('popover_content');
 
     <figure class="block-img-bg__bg">
         <?= $img_html; ?>
-        <?php if(!$has_photography): ?>
-            <span class="brand-graphic brand-graphic--cornerstone block-img-bg__graphic" aria-hidden="true"></span>
-        <?php endif; ?>
     </figure>
 
     <div class="container">
         <div class="row main-row align-items-center<?php if($is_flipped_columns) echo ' flex-row-reverse'; ?>">
-            <div class="col-md-9 col-lg-<?php if($is_not_front_page) echo '6'; ?>">
+            <div class="col-md-9 col-lg-<?php if($is_not_front_page) echo $has_photography ? '6' : '8'; ?>">
                 <div class="block-img-bg__content">
+                    <?php if(!$has_photography): ?><hr class="type-rule mb-5"><?php endif; ?>
                     <h2 class="block-img-bg__title mb-4"><?php the_sub_field('title'); ?></h2>
                     <?php if($sub_title): ?>
                         <div class="block-img-bg__sub-title large-body content-style">
@@ -60,6 +58,7 @@ $popover_content = get_sub_field('popover_content');
                     <?php elseif($button): ?>
                         <a class="btn mt-4<?php if($is_dark) echo ' btn--inverse'  ?>" href="<?= $button['url']; ?>" target="<?= $button['target'] ? $button['target'] : '_self'; ?>"><?= $button['title']; ?></a>
                     <?php endif; ?>
+                    <?php if(!$has_photography): ?><hr class="type-rule mt-5"><?php endif; ?>
                 </div>
             </div>
         </div>

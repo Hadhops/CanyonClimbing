@@ -54,7 +54,7 @@ $query = new WP_Query($args);
                     </div>
                     <div class="w-100"></div>
                     <?php while( $query->have_posts() ) : $query->the_post(); 
-                    get_template_part( 'template-parts/components/comp', 'news-tile');
+                    get_template_part( 'template-parts/components/comp', 'news-tile', array( 'index' => $query->current_post + 1 ) );
                     endwhile; ?>
                     <?php if($link): ?>
                     <div class="col-12 text-center text-md-end">

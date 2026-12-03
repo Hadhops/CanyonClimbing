@@ -3,7 +3,7 @@
 // white is the default the scroll script assumes for the first block
 $colour = match( get_sub_field('new_background_colour') ) {
     'Pale Yellow' => '#F7E6BB',
-    'Yellow'      => '#E3B545',
+    'Yellow'      => '#F2BD24',
     'Black'       => '#29282B',
     default       => '#FFFFFF',
 };

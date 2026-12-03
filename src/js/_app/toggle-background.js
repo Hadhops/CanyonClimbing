@@ -7,10 +7,10 @@ const setNewColour = (colour) => {
     
     gsap.to("html", {"--body-background": colour, duration: 0.8, overwrite: 'auto'});
     
-    if(colour == '#E3B545'){
+    if(colour == '#F2BD24'){
         gsap.to("html", {"--img-bg": '#F7E6BB', duration: 0.8, overwrite: 'auto'});
     } else {
-        gsap.to("html", {"--img-bg": '#E3B545', duration: 0.8, overwrite: 'auto'});
+        gsap.to("html", {"--img-bg": '#F2BD24', duration: 0.8, overwrite: 'auto'});
     }
 }
 

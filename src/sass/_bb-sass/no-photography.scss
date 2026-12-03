@@ -1,190 +1,248 @@
 /*--------------------------------------------------------------
-# Image-free design
-# Applies while "Show photography" is off (body.no-photography).
-# See inc/photography.php. Remove nothing here after the photoshoot:
-# turning the switch on is enough.
+# Image-free design (typographic)
+# Applies while "Show photography" is off. See inc/photography.php.
+# Language: flat colour panels, hairline rules, two-digit indexes,
+# uppercase eyebrow labels, north-east arrows and large Trispace type.
+# Turning the switch on restores the photo design; nothing here needs
+# removing after the photoshoot.
 --------------------------------------------------------------*/
 
-// The cornerstone mark as a recolourable graphic.
-.brand-graphic{
-  display: block;
-  aspect-ratio: 84.2 / 73.2;
-  background-color: var(--graphic-colour, #{$colour-yellow});
-  -webkit-mask: url('./static/cornerstone-yellow.svg') no-repeat center / contain;
-          mask: url('./static/cornerstone-yellow.svg') no-repeat center / contain;
-  pointer-events: none;
-  @include transition(0.25s);
+// Shared parts
+
+.eyebrow{
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.type-rule{
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.6;
+  margin: 20px 0;
+}
+
+.type-arrow{
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: url('./static/arrow-ne.svg') no-repeat center / contain;
+          mask: url('./static/arrow-ne.svg') no-repeat center / contain;
+  @include transition(0.2s);
+}
+
+a:hover .type-arrow{
+  transform: translate(3px, -3px);
+}
+
+// Page header
+
+.type-header{
+  margin-top: 34px;
+  padding: calc(var(--nav-menu-height) + 30px) 0 60px;
+  background: $colour-yellow;
+  color: $black;
+
+  &__title{
+    font-family: $font-default;
+    font-size: clamp(3rem, 8vw, 8.5rem);
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    margin: 40px 0 50px;
+  }
+  &__sub{
+    max-width: 34rem;
+    margin: 0;
+  }
+  &__rule-bottom{
+    margin-top: 60px;
+    margin-bottom: 0;
+  }
+  &--small{
+    padding-bottom: 40px;
+    .type-header__title{
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      margin: 30px 0;
+    }
+    .type-header__rule-bottom{
+      display: none;
+    }
+  }
 }
 
 .no-photography{
 
-  /* Page header: black panels behind the existing yellow hero shape */
-  .page-header__img{
-    background-color: $black;
-  }
-  // On phones the title runs under the panels, so use a plain yellow block.
-  @include media-breakpoint-down(md){
-    .page-header{
-      aspect-ratio: auto;
-      background-color: $colour-yellow;
-      padding-bottom: 50px;
-      &:after{
-        display: none;
-      }
-    }
-    .page-header__img{
-      display: none;
-    }
-  }
-
-  /* Image background block */
+  // Image background block: full-width colour section
   .block-img-bg--plain{
     background-color: $colour-yellow;
-    --graphic-colour: #{$black};
+    color: $black;
 
     .main-row{
-      min-height: 60vh;
+      min-height: 0;
     }
     .block-img-bg__bg{
-      background-color: transparent;
+      display: none;
     }
-    .block-img-bg__content{
-      background: $colour-l-yellow;
-      padding: 50px 40px;
-    }
-    .block-img-bg__graphic{
-      position: absolute;
-      top: 50%;
-      right: 8%;
-      width: min(30vw, 420px);
-      transform: translateY(-50%);
-      @include media-breakpoint-down(lg){
-        display: none;
-      }
-    }
-    &.block-img-bg--flip .block-img-bg__graphic{
-      right: auto;
-      left: 8%;
-    }
-    &.block-img-bg--dark{
-      background-color: $black;
-      --graphic-colour: #{$colour-yellow};
-      .block-img-bg__content{
-        background: none;
-        padding-left: 0;
-        padding-right: 0;
-      }
-    }
-  }
-
-  /* Home page "video" row is type-led already */
-  #home_video.block-img-bg--plain{
-    padding: var(--section-spacing) 0;
     .block-img-bg__content{
       background: none;
       padding: 0;
     }
     .block-img-bg__title{
-      color: $black;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
     }
-    // The oversized title is the feature here; the graphic would collide with it.
-    .block-img-bg__graphic{
-      display: none;
-    }
-    &.block-img-bg--dark .block-img-bg__title{
+    &.block-img-bg--dark{
+      background-color: $black;
       color: $colour-l-yellow;
+      .block-img-bg__title{
+        color: $colour-yellow;
+      }
     }
   }
 
-  /* Two columns: a colour panel in place of the photo */
-  .brand-panel{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 4 / 3;
-    background: $black;
-    box-shadow: 20px 20px 0 $colour-yellow;
-    --graphic-colour: #{$colour-yellow};
-    .brand-graphic{
-      width: 38%;
+  #home_video.block-img-bg--plain{
+    padding: var(--section-spacing) 0;
+    .block-img-bg__title{
+      font-size: clamp(3rem, 9vw, 9rem);
+      line-height: 0.95;
+      color: inherit;
     }
-    &--flip{
-      box-shadow: -20px 20px 0 $colour-yellow;
+  }
+
+  // Two columns: typographic panel in place of the photo
+  .type-panel{
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 4 / 3;
+    padding: 24px 28px;
+    background: $black;
+    color: $colour-l-yellow;
+
+    .type-panel__number{
+      margin: auto 0 0;
+      font-size: clamp(6rem, 14vw, 13rem);
+      line-height: 0.8;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: $colour-yellow;
     }
     @include media-breakpoint-down(md){
       margin-top: 40px;
     }
   }
 
-  /* Tall links: alternating colour panels */
-  .tall-link--plain{
-    background: $black;
-    color: $colour-l-yellow;
-    --graphic-colour: #{$colour-yellow};
-    @include media-breakpoint-up(md){
-      height: 60vh;
-      max-height: 520px;
-    }
-    .tall-link__graphic{
-      position: absolute;
-      top: 25px;
-      right: 25px;
-      width: 90px;
-      transform-origin: top right;
-    }
-    &:hover{
+  // Tall links: "What we offer" cards
+  .block-tall_links--type{
+    .tall-link--plain{
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1 / 1;
+      max-height: none;
+      padding: 22px 22px 40px;
+      background: $black;
       color: $colour-l-yellow;
-      .tall-link__graphic{
-        transform: scale(1.15);
+      * {
+        position: static;
+      }
+      h2{
+        font-family: $font-default;
+        font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+        line-height: 1.1;
+        font-weight: 700;
+      }
+      &:hover{
+        color: $colour-l-yellow;
+      }
+    }
+    .col-lg-4:nth-child(3n+2) .tall-link--plain{
+      background: $colour-yellow;
+      color: $black;
+    }
+    .tall-link__top{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid currentColor;
+    }
+    .tall-link__index{
+      font-size: 1.75rem;
+      line-height: 1;
+      font-weight: 500;
+    }
+    @include media-breakpoint-down(md){
+      .tall-link--plain{
+        aspect-ratio: auto;
+        min-height: 260px;
       }
     }
   }
-  .block-tall_links .col-lg-4:nth-child(3n+2) .tall-link--plain{
-    background: $colour-yellow;
-    color: $black;
-    --graphic-colour: #{$black};
-  }
-  .block-tall_links .col-lg-4:nth-child(3n+3) .tall-link--plain{
-    background: $dark-grey;
-  }
 
-  /* Page grid: colour tiles */
-  .page-grid__image--plain{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    background: $colour-yellow;
-    --graphic-colour: #{$black};
-    .brand-graphic{
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 34%;
-      transform: translate(-50%, -50%);
+  // Page grid: "New here?" index row
+  .page-grid__item--type{
+    .type-rule{
+      margin: 0 0 14px;
+    }
+    .page-grid__index{
+      font-size: 0.8rem;
+      margin: 0 0 8px;
+    }
+    .page-grid__content{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0;
+    }
+    .page-grid__title{
+      font-size: 1.35rem;
+      margin: 0;
     }
   }
-  .page-grid__item:nth-child(even) .page-grid__image--plain{
-    background: $black;
-    --graphic-colour: #{$colour-yellow};
-  }
-  .page-grid__item:hover .page-grid__image--plain{
-    transform: rotate(2.5deg);
-    box-shadow: 10px 10px $colour-yellow;
-  }
-  .page-grid__item:nth-child(even):hover .page-grid__image--plain{
-    box-shadow: 10px 10px $black;
+
+  // News and event tiles
+  .news-tile--type{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+    padding: 0;
+    background: none;
+    &:after, &:before{
+      display: none;
+    }
+    .type-rule{
+      margin: 0 0 14px;
+    }
+    .eyebrow{
+      font-size: 0.75rem;
+    }
+    .news-tile__heading{
+      font-size: 1.6rem;
+      line-height: 1.25;
+      font-weight: 700;
+      margin: 18px 0 30px !important;
+    }
+    .news-tile__footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      font-size: 0.8rem;
+    }
   }
 
-  /* News tiles: shorter, the title is the content */
-  .news-tile:not(.news-tile--publications){
-    height: 240px;
-  }
-  .news-tile--publications{
-    --publication-height: 220px;
-  }
-
-  /* Main menu box links */
+  // Main menu box links
   .box-links__content{
     background: $dark-grey;
   }

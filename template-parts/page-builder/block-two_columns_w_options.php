@@ -61,10 +61,15 @@ if($is_full) $section_class .= ' block-two_col--full';
                             $img_classs = $is_flipped_columns ? 'image-bg image-bg--flip' : 'image-bg';
                             echo "<figure class='" . $img_classs . "'>" . wp_get_attachment_image($image, 'full') . "</figure>";
                         else:
-                            // Image-free panel, sized like the photo it stands in for.
-                            $panel_class = $is_flipped_columns ? 'brand-panel brand-panel--flip' : 'brand-panel';
-                            echo "<div class='" . $panel_class . "' aria-hidden='true'><span class='brand-graphic brand-graphic--cornerstone'></span></div>";
-                        endif; ?>
+                            // Typographic panel, sized like the photo it stands in for.
+                            $panel_index = canyon_index(canyon_next_index('two_col'));
+                            ?>
+                            <div class="type-panel<?php if($is_flipped_columns) echo ' type-panel--flip'; ?>" aria-hidden="true">
+                                <p class="eyebrow"><?= $panel_index; ?> / <?= esc_html(get_the_title()); ?></p>
+                                <hr class="type-rule">
+                                <p class="type-panel__number"><?= $panel_index; ?></p>
+                            </div>
+                        <?php endif; ?>
                         <?php if($corner_element): ?>
                         <img class="corner-element" src="<?php echo esc_url($corner_element['url']); ?>">
                         <?php endif; ?>

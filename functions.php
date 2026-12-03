@@ -26,7 +26,7 @@ function canyon_scripts() {
 
 	wp_enqueue_script( 'theme-js', get_template_directory_uri() . '/app.js', false, $js_ver, true );
 
-	wp_enqueue_style( 'gfont', 'https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Recursive:slnt,wght,CASL@-15..0,300..1000,0..1&display=swap');
+	wp_enqueue_style( 'gfont', 'https://fonts.googleapis.com/css2?family=Trispace:wdth,wght@75..125,100..800&display=swap');
 
 	// Climbing gym portal embed, which powers the waiver lightbox. Deferred:
 	// it only registers delegated listeners on window and reads data-redpoint
@@ -110,7 +110,7 @@ add_action( 'wp_enqueue_scripts', 'waiver_fab_enqueue' );
 function waiver_fab_html() {
     // ✏️ Change the href below to your waiver page URL
     echo '
-    <a class="waiver-fab" data-redpoint="lightbox" data-lightboxcolor="#e3b545" data-lightboxurl="https://portal3.climbing-gym.com/lightbox/uptown/agreements/waiver" href="https://portal3.climbing-gym.com/uptown/agreements/waiver" aria-label="Fill out waiver">
+    <a class="waiver-fab" data-redpoint="lightbox" data-lightboxcolor="#F2BD24" data-lightboxurl="https://portal3.climbing-gym.com/lightbox/uptown/agreements/waiver" href="https://portal3.climbing-gym.com/uptown/agreements/waiver" aria-label="Fill out waiver">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <path id="fab-text-circle"

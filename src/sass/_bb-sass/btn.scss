@@ -50,14 +50,14 @@
         position: relative;
         display: inline-block;
         content: "";
-        background: url('./static/arrow-yellow.svg');
-        width: 34px;
-        height: 16px;
+        // The north-east arrow used across the typographic design, drawn in
+        // the button's text colour so every variant matches automatically.
+        width: 12px;
+        height: 12px;
         margin-left: 10px;
-        margin-bottom: -2px;
-        background-size: contain;
-        background-position: center;
-        background-repeat: no-repeat;
+        background-color: currentColor;
+        -webkit-mask: url('./static/arrow-ne.svg') no-repeat center / contain;
+                mask: url('./static/arrow-ne.svg') no-repeat center / contain;
         @include transition(0.2s);
     }
 
@@ -72,7 +72,7 @@
         left: -8px;
         box-shadow: 8px 8px 0 $colour-yellow;
         &:after{
-            transform: translateX(8px);
+            transform: translate(3px, -3px);
         }
     }
 
@@ -101,9 +101,6 @@
         background: $colour-yellow;
         color: $black;
         box-shadow: 0 0 0 $black;
-        &:after{
-            background-image: url('./static/arrow-black.svg');
-        }
         &:hover{
             color: $black;
             // yellow on a yellow button would be invisible

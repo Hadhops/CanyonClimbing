@@ -75,3 +75,26 @@ function canyon_photography_body_class( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'canyon_photography_body_class' );
+
+/**
+ * Two-digit index for the typographic design ("01", "02" ...).
+ *
+ * @param int $n Position, starting at 1.
+ * @return string
+ */
+function canyon_index( $n ) {
+	return str_pad( (string) (int) $n, 2, '0', STR_PAD_LEFT );
+}
+
+/**
+ * Next number in a named sequence for this page view, so repeated blocks
+ * of one type are numbered 01, 02, 03 down the page.
+ *
+ * @param string $sequence Sequence name.
+ * @return int
+ */
+function canyon_next_index( $sequence ) {
+	static $counters = array();
+	$counters[ $sequence ] = isset( $counters[ $sequence ] ) ? $counters[ $sequence ] + 1 : 1;
+	return $counters[ $sequence ];
+}

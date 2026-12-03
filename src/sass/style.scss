@@ -127,11 +127,6 @@ h1, .h1{
   font-size: 3.75rem;
   line-height: 120%;
   font-weight: 700;
-  font-variation-settings:
-    "slnt" -15,
-    "CASL" 1,
-    "CRSV" 0.5,
-    "MONO" 0;
   @include media-breakpoint-down(sm){
     font-size: 2.5rem;
   }
@@ -182,21 +177,11 @@ h6, .h6{
   h2, h3{
     font-family: $font-script;
     font-weight: 700;
-    font-variation-settings:
-        "slnt" -15,
-        "CASL" 1,
-        "CRSV" 0.5,
-        "MONO" 0;
   }
 }
 
 h2 strong, h3 strong, h4 strong{
     font-family: $font-script;
-    font-variation-settings:
-        "slnt" -15,
-        "CASL" 1,
-        "CRSV" 0.5,
-        "MONO" 0;
     font-weight: 800;
     line-height: 1.15;
     text-transform: uppercase;
@@ -586,7 +571,7 @@ body.plain-header{
             width: 120px;
             height: 120px;
             border-radius: 50%;
-            background-color: #e3b545;
+            background-color: #F2BD24;
             display: flex;
             align-items: center;
             justify-content: center;
