@@ -8,10 +8,10 @@ Images
 $img_id = get_post_thumbnail_id()?: get_post_thumbnail_id(get_option( 'page_on_front' ));
 
 
-$img_html = wp_get_attachment_image($img_id, 'full');
+$img_html = canyon_has_photography() ? wp_get_attachment_image($img_id, 'full') : '';
 
 //video replaces image
-if(get_field("header_video")):
+if(get_field("header_video") && canyon_has_photography()):
 	$placeholder = get_the_post_thumbnail_url() ?: get_the_post_thumbnail_url(get_option( 'page_on_front' ), 'full');
 
     $video_html = '<video preload="none" playsinline autoplay muted loop poster="' . $placeholder . '">

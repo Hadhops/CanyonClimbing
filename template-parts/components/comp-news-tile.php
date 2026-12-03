@@ -16,7 +16,7 @@ $extra_link_text = get_post_type() == 'publications' ? '<p class="text-decoratio
 
 <div class="col-lg-4 col-md-6 col-12 mb-4">
     <a href="<?= $link; ?>" class="<?= $tile_class; ?>">
-        <?php the_post_thumbnail(); ?>
+        <?php if(canyon_has_photography()) the_post_thumbnail(); ?>
         <div class="news-tile__title">
             <p class="large-body"><?php the_title(); ?></p>
             <?= $excerpt; ?>

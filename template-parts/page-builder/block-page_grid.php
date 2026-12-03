@@ -26,13 +26,17 @@ $pages = get_sub_field('pages');
                             $subHeading = get_field('sub_heading');
 
                             // Featured image (thumbnail)
-                            $thumbnail = get_the_post_thumbnail_url($post->ID, 'medium_large');
+                            $thumbnail = canyon_has_photography() ? get_the_post_thumbnail_url($post->ID, 'medium_large') : false;
 
                         ?>
                             <a href="<?php echo esc_url($link); ?>" class="page-grid__item">
                                 
                                 <?php if ($thumbnail): ?>
                                     <div class="page-grid__image" style="background-image: url('<?php echo esc_url($thumbnail); ?>');"></div>
+                                <?php else: ?>
+                                    <div class="page-grid__image page-grid__image--plain" aria-hidden="true">
+                                        <span class="brand-graphic brand-graphic--cornerstone"></span>
+                                    </div>
                                 <?php endif; ?>
 
                                 <div class="page-grid__content">

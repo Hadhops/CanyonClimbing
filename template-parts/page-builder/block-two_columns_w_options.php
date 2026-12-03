@@ -57,9 +57,13 @@ if($is_full) $section_class .= ' block-two_col--full';
                     <div class="col-md-7" style="position:relative;">
                         <?php if($content_not_image):
                             echo "<div class='content-style'>" . $second_content . "</div>";
-                        else:
+                        elseif(canyon_has_photography()):
                             $img_classs = $is_flipped_columns ? 'image-bg image-bg--flip' : 'image-bg';
                             echo "<figure class='" . $img_classs . "'>" . wp_get_attachment_image($image, 'full') . "</figure>";
+                        else:
+                            // Image-free panel, sized like the photo it stands in for.
+                            $panel_class = $is_flipped_columns ? 'brand-panel brand-panel--flip' : 'brand-panel';
+                            echo "<div class='" . $panel_class . "' aria-hidden='true'><span class='brand-graphic brand-graphic--cornerstone'></span></div>";
                         endif; ?>
                         <?php if($corner_element): ?>
                         <img class="corner-element" src="<?php echo esc_url($corner_element['url']); ?>">

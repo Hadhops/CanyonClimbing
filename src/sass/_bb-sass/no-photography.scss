@@ -1,0 +1,191 @@
+/*--------------------------------------------------------------
+# Image-free design
+# Applies while "Show photography" is off (body.no-photography).
+# See inc/photography.php. Remove nothing here after the photoshoot:
+# turning the switch on is enough.
+--------------------------------------------------------------*/
+
+// The cornerstone mark as a recolourable graphic.
+.brand-graphic{
+  display: block;
+  aspect-ratio: 84.2 / 73.2;
+  background-color: var(--graphic-colour, #{$colour-yellow});
+  -webkit-mask: url('./static/cornerstone-yellow.svg') no-repeat center / contain;
+          mask: url('./static/cornerstone-yellow.svg') no-repeat center / contain;
+  pointer-events: none;
+  @include transition(0.25s);
+}
+
+.no-photography{
+
+  /* Page header: black panels behind the existing yellow hero shape */
+  .page-header__img{
+    background-color: $black;
+  }
+  // On phones the title runs under the panels, so use a plain yellow block.
+  @include media-breakpoint-down(md){
+    .page-header{
+      aspect-ratio: auto;
+      background-color: $colour-yellow;
+      padding-bottom: 50px;
+      &:after{
+        display: none;
+      }
+    }
+    .page-header__img{
+      display: none;
+    }
+  }
+
+  /* Image background block */
+  .block-img-bg--plain{
+    background-color: $colour-yellow;
+    --graphic-colour: #{$black};
+
+    .main-row{
+      min-height: 60vh;
+    }
+    .block-img-bg__bg{
+      background-color: transparent;
+    }
+    .block-img-bg__content{
+      background: $colour-l-yellow;
+      padding: 50px 40px;
+    }
+    .block-img-bg__graphic{
+      position: absolute;
+      top: 50%;
+      right: 8%;
+      width: min(30vw, 420px);
+      transform: translateY(-50%);
+      @include media-breakpoint-down(lg){
+        display: none;
+      }
+    }
+    &.block-img-bg--flip .block-img-bg__graphic{
+      right: auto;
+      left: 8%;
+    }
+    &.block-img-bg--dark{
+      background-color: $black;
+      --graphic-colour: #{$colour-yellow};
+      .block-img-bg__content{
+        background: none;
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+  }
+
+  /* Home page "video" row is type-led already */
+  #home_video.block-img-bg--plain{
+    padding: var(--section-spacing) 0;
+    .block-img-bg__content{
+      background: none;
+      padding: 0;
+    }
+    .block-img-bg__title{
+      color: $black;
+    }
+    // The oversized title is the feature here; the graphic would collide with it.
+    .block-img-bg__graphic{
+      display: none;
+    }
+    &.block-img-bg--dark .block-img-bg__title{
+      color: $colour-l-yellow;
+    }
+  }
+
+  /* Two columns: a colour panel in place of the photo */
+  .brand-panel{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    background: $black;
+    box-shadow: 20px 20px 0 $colour-yellow;
+    --graphic-colour: #{$colour-yellow};
+    .brand-graphic{
+      width: 38%;
+    }
+    &--flip{
+      box-shadow: -20px 20px 0 $colour-yellow;
+    }
+    @include media-breakpoint-down(md){
+      margin-top: 40px;
+    }
+  }
+
+  /* Tall links: alternating colour panels */
+  .tall-link--plain{
+    background: $black;
+    color: $colour-l-yellow;
+    --graphic-colour: #{$colour-yellow};
+    @include media-breakpoint-up(md){
+      height: 60vh;
+      max-height: 520px;
+    }
+    .tall-link__graphic{
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      width: 90px;
+      transform-origin: top right;
+    }
+    &:hover{
+      color: $colour-l-yellow;
+      .tall-link__graphic{
+        transform: scale(1.15);
+      }
+    }
+  }
+  .block-tall_links .col-lg-4:nth-child(3n+2) .tall-link--plain{
+    background: $colour-yellow;
+    color: $black;
+    --graphic-colour: #{$black};
+  }
+  .block-tall_links .col-lg-4:nth-child(3n+3) .tall-link--plain{
+    background: $dark-grey;
+  }
+
+  /* Page grid: colour tiles */
+  .page-grid__image--plain{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: $colour-yellow;
+    --graphic-colour: #{$black};
+    .brand-graphic{
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 34%;
+      transform: translate(-50%, -50%);
+    }
+  }
+  .page-grid__item:nth-child(even) .page-grid__image--plain{
+    background: $black;
+    --graphic-colour: #{$colour-yellow};
+  }
+  .page-grid__item:hover .page-grid__image--plain{
+    transform: rotate(2.5deg);
+    box-shadow: 10px 10px $colour-yellow;
+  }
+  .page-grid__item:nth-child(even):hover .page-grid__image--plain{
+    box-shadow: 10px 10px $black;
+  }
+
+  /* News tiles: shorter, the title is the content */
+  .news-tile:not(.news-tile--publications){
+    height: 240px;
+  }
+  .news-tile--publications{
+    --publication-height: 220px;
+  }
+
+  /* Main menu box links */
+  .box-links__content{
+    background: $dark-grey;
+  }
+}

@@ -1,3 +1,7 @@
+<?php
+// Hidden in the image-free design. See inc/photography.php.
+if ( ! canyon_has_photography() ) return;
+?>
 <?php 
 
 // block options

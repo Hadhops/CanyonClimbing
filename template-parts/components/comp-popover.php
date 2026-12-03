@@ -21,7 +21,7 @@ extract($args);
             </button>
         </div>
         <div class="popover__content">
-            <?php if($img) echo wp_get_attachment_image($img, 'full'); ?>
+            <?php if($img && canyon_has_photography()) echo wp_get_attachment_image($img, 'full'); ?>
             <div class="content-style">
                 <?php if($title) echo '<h2>' . $title . '</h2>'; ?>
                 <?= $content; ?>

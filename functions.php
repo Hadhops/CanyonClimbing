@@ -65,6 +65,11 @@ require get_template_directory() . '/inc/posts-and-taxonomies.php';
  */
 require get_template_directory() . '/inc/acf.php';
 
+/**
+ * Photography switch (image-free launch design).
+ */
+require get_template_directory() . '/inc/photography.php';
+
 
  /* Basic WP Setup (remove comments, no gutenberg etc.)
  */

@@ -7,9 +7,10 @@ $is_not_front_page = ! is_front_page();
 //block background image or video
 $image = get_sub_field('image');
 
-$img_html = wp_get_attachment_image($image, 'full');
+$has_photography = canyon_has_photography();
+$img_html = $has_photography ? wp_get_attachment_image($image, 'full') : '';
 
-if(get_sub_field("video_background")):
+if($has_photography && get_sub_field("video_background")):
 	$placeholder = wp_get_attachment_url($image);
 
     $video_html = '<video preload="none" playsinline autoplay muted loop poster="' . $placeholder . '">
@@ -35,10 +36,13 @@ $popover_content = get_sub_field('popover_content');
 
 ?>
 
-<section class="block-img-bg<?php if($is_dark) echo ' block-img-bg--dark'  ?>"<?php if($row_id) echo ' id="' . esc_attr($row_id) . '"'; ?>>
+<section class="block-img-bg<?php if($is_dark) echo ' block-img-bg--dark'; if(!$has_photography) echo ' block-img-bg--plain'; if($is_flipped_columns) echo ' block-img-bg--flip'; ?>"<?php if($row_id) echo ' id="' . esc_attr($row_id) . '"'; ?>>
 
     <figure class="block-img-bg__bg">
         <?= $img_html; ?>
+        <?php if(!$has_photography): ?>
+            <span class="brand-graphic brand-graphic--cornerstone block-img-bg__graphic" aria-hidden="true"></span>
+        <?php endif; ?>
     </figure>
 
     <div class="container">
