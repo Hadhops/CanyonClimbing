@@ -16,8 +16,9 @@
         display: block;
         width: 100%;
         // 62px right = the old 12px bar padding + 50px h4 padding, so the text
-        // still clears the icon
-        padding: 12px 62px 9px 12px;
+        // still clears the icon. Top and bottom are doubled for a larger click
+        // target and more room around the question.
+        padding: 24px 62px 18px 12px;
         background-color: $colour-yellow;
         cursor: pointer;
         user-select: none;
@@ -27,8 +28,12 @@
             content: "";
             height: 3px;
             width: 28px;
-            // 24px = the bar's 12px top padding + the icon's old 12px offset
-            top: 24px;
+            // Centred on the question text whatever the bar's height (padding,
+            // or a question that wraps): 50% of the bar, minus half the 3px
+            // stroke, plus 3px because the 24px top padding is 6px deeper than
+            // the 18px bottom. Using top rather than a translate avoids a
+            // clash with the rotate on :after.
+            top: calc(50% + 1.5px);
             right: 12px;
             position: absolute;
             background: $black;
