@@ -238,7 +238,8 @@ a:hover .type-arrow{
     .news-tile__footer{
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      // Only the arrow now, kept in the bottom right corner.
+      justify-content: flex-end;
       margin-top: auto;
       font-size: 0.8rem;
     }
