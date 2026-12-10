@@ -49,6 +49,7 @@ $header-padding: 15px;
     top: #{-$header-padding};
     left: 0;
     z-index: 2;
+    padding: 12px 20px;
   }
   &__hamburger{
     display: flex;
