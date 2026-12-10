@@ -504,16 +504,47 @@ body.plain-header{
   background-color: $black;
   color: $colour-l-yellow;
   padding-top: calc(var(--section-spacing) * 0.7);
+  // Four equal columns on desktop: brand, a two-column menu, contact.
+  &__top{
+    row-gap: 40px;
+  }
+  &__menu{
+    @include list-unstyled;
+    margin: 0;
+    columns: 2;
+    column-gap: var(--bs-gutter-x, 30px);
+    li{
+      break-inside: avoid;
+      margin-bottom: 0.75rem;
+    }
+  }
+  &__contact{
+    p:last-child{
+      margin-bottom: 0;
+    }
+  }
+  &__acknowledgement{
+    margin-top: 80px;
+    @include media-breakpoint-up(lg){
+      margin-top: 160px;
+    }
+    p{
+      margin: 0;
+    }
+  }
+  &__bottom{
+    margin-top: 60px;
+    padding-bottom: 40px;
+  }
   &__list{
     @include list-unstyled;
-    li{
-      display: inline-block;
-      margin-right: 8px;
-      padding-right: 8px;
-      border-right: 1px solid;
-      p{
-        margin-bottom:0;
-      }
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 50px;
+    row-gap: 8px;
+    margin: 0;
+    p{
+      margin-bottom: 0;
     }
   }
   &__logo{
