@@ -40,7 +40,10 @@ endif;
             <nav class="header-nav" aria-label="<?php esc_attr_e( 'Header', 'canyon' ); ?>">
                 <div class="container">
                     <div class="justify-content-end align-items-center flex-row d-flex position-relative">
-                        <a href="#" class="header-nav__apply d-none d-md-block btn--inverse btn--no-arr btn--short">MEMBER LOGIN</a>
+                        <?php $header_button = get_field('header_button', 'option'); ?>
+                        <?php if ( $header_button && ! empty( $header_button['url'] ) && ! empty( $header_button['title'] ) ) : ?>
+                        <a href="<?= esc_url( $header_button['url'] ); ?>" class="header-nav__apply d-none d-md-block btn--inverse btn--no-arr btn--short"<?= $header_button['target'] ? ' target="' . esc_attr( $header_button['target'] ) . '" rel="noopener"' : ''; ?>><?= esc_html( $header_button['title'] ); ?></a>
+                        <?php endif; ?>
                         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"
                             class="header-nav__logo col-md-4 col-6 text-center">
                             <img src="<?= get_stylesheet_directory_uri(); ?>/static/logos/Canyon_Logo_Colour.svg"
