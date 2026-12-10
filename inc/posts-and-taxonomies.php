@@ -94,6 +94,72 @@ function programs_post_type_generate() {
 add_action( 'init', 'programs_post_type_generate', 0 );
 
 
+// Register Program Categories
+function program_categories_taxonomy() {
+
+	$labels = array(
+		'name'                       => _x( 'Program Categories', 'Program Category General Name', 'canyon' ),
+		'singular_name'              => _x( 'Program Category', 'Program Category Singular Name', 'canyon' ),
+		'menu_name'                  => __( 'Categories', 'canyon' ),
+		'all_items'                  => __( 'All Program Categories', 'canyon' ),
+		'parent_item'                => __( 'Parent Category', 'canyon' ),
+		'parent_item_colon'          => __( 'Parent Category:', 'canyon' ),
+		'new_item_name'              => __( 'New Program Category Name', 'canyon' ),
+		'add_new_item'               => __( 'Add New Program Category', 'canyon' ),
+		'edit_item'                  => __( 'Edit Program Category', 'canyon' ),
+		'update_item'                => __( 'Update Program Category', 'canyon' ),
+		'view_item'                  => __( 'View Program Category', 'canyon' ),
+		'search_items'               => __( 'Search Program Categories', 'canyon' ),
+		'not_found'                  => __( 'No program categories found', 'canyon' ),
+		'no_terms'                   => __( 'No program categories', 'canyon' ),
+		'items_list'                 => __( 'Program categories list', 'canyon' ),
+		'items_list_navigation'      => __( 'Program categories list navigation', 'canyon' ),
+		'back_to_items'              => __( 'Back to program categories', 'canyon' ),
+	);
+	$args = array(
+		'labels'                     => $labels,
+		'hierarchical'               => true,
+		'public'                     => true,
+		'show_ui'                    => true,
+		'show_admin_column'          => true,
+		'show_in_nav_menus'          => true,
+		'show_in_rest'               => true,
+		'show_tagcloud'              => false,
+		// Not /programs/<category>/, which would clash with single programs.
+		'rewrite'                    => array( 'slug' => 'program-category', 'with_front' => false ),
+	);
+	register_taxonomy( 'program_categories', array( 'programs' ), $args );
+
+}
+add_action( 'init', 'program_categories_taxonomy', 0 );
+
+
+/**
+ * The starting set of program categories, created once per site so staging
+ * and live get them too. Editors can rename, add or remove them afterwards.
+ */
+function canyon_seed_program_categories() {
+	if ( get_option( 'canyon_program_categories_seeded' ) ) {
+		return;
+	}
+	$categories = array(
+		'climbing-courses'          => 'Climbing courses',
+		'yoga-fitness-and-mobility' => 'Yoga, fitness and mobility',
+		'youth-programs'            => 'Youth programs',
+		'social-sessions'           => 'Social sessions',
+		'group-bookings'            => 'Group bookings',
+	);
+	foreach ( $categories as $slug => $name ) {
+		if ( ! term_exists( $slug, 'program_categories' ) ) {
+			wp_insert_term( $name, 'program_categories', array( 'slug' => $slug ) );
+		}
+	}
+	flush_rewrite_rules( false );
+	update_option( 'canyon_program_categories_seeded', 1 );
+}
+add_action( 'init', 'canyon_seed_program_categories', 20 );
+
+
 /**
  * One-off move from the old Publications post type to Programs.
  *

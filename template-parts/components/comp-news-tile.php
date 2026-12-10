@@ -11,9 +11,16 @@ if(!$has_photography) $tile_class .= ' news-tile--type';
 
 $link = get_permalink();
 
-// Eyebrow label for the typographic design: "01 / Category" or "01 / Event".
+// Eyebrow label for the typographic design: "01 / Category", falling back to
+// the post type name ("01 / Program") when a program has no category.
 $index = isset($args['index']) ? (int) $args['index'] : 0;
-$categories = get_post_type() == 'post' ? get_the_category() : array();
+$categories = array();
+if( get_post_type() == 'post' ) {
+    $categories = get_the_category();
+} elseif( get_post_type() == 'programs' ) {
+    $program_terms = get_the_terms( get_the_ID(), 'program_categories' );
+    if( is_array( $program_terms ) ) $categories = $program_terms;
+}
 $post_type_object = get_post_type_object(get_post_type());
 $label = $categories ? $categories[0]->name : ($post_type_object ? $post_type_object->labels->singular_name : '');
 $eyebrow = $index ? canyon_index($index) . ' / ' . $label : $label;
