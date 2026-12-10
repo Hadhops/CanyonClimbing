@@ -18,7 +18,15 @@
     top: 0;
     left: 0;
     box-shadow: 0 0 0 $colour-yellow;
-    @include transition(0.2s);
+    // Only the hover properties. "all" also eased opacity and visibility, and
+    // GSAP re-reads those as end values while ScrollTrigger.refresh() is
+    // reverting its scroll-in animations: a button caught mid-transition was
+    // recorded at opacity 0 and stayed invisible (image background block).
+    transition: top 0.2s ease-in-out,
+                left 0.2s ease-in-out,
+                box-shadow 0.2s ease-in-out,
+                color 0.2s ease-in-out,
+                background-color 0.2s ease-in-out;
 
     *{
         pointer-events: none;
