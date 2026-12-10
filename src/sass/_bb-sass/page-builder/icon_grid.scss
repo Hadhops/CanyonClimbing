@@ -1,14 +1,15 @@
 .block-icon_grid {
 	&__grid {
-		max-width: 1320px;
+		column-gap: 2%;
+		row-gap: 20px;
 	}
 	&__tile {
-		width: 100%;
+		// Tiles grow to share the row, so 2, 3 or 4 tiles always fill the width.
+		flex: 1 1 100%;
 		background: $colour-l-yellow;
 		border: 1px solid $black;
 		position: relative;
 		padding: 20px;
-		margin: 0 1%;
 		display: flex;
 		flex-direction: column;
 		flex-wrap: nowrap;
@@ -18,11 +19,11 @@
 			pointer-events: none;
 		}
 		@include media-breakpoint-up(sm) {
-			width: 48%;
+			flex-basis: 49%;
 			height: 288px;
 		}
 		@include media-breakpoint-up(lg) {
-			width: 23%;
+			flex-basis: 23%;
 		}
 		img{
             width: 65px;

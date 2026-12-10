@@ -14,7 +14,8 @@ $intro = get_sub_field('intro');
         </div>
     </div>
     <?php endif; ?>
-        <div class="d-flex flex-wrap block-icon_grid__grid ms-auto me-auto">
+    <div class="container">
+        <div class="d-flex flex-wrap block-icon_grid__grid">
             <?php while(have_rows('tiles')): the_row(); 
                 $title = get_sub_field('title');
                 $description = get_sub_field('description');
@@ -27,5 +28,6 @@ $intro = get_sub_field('intro');
             </div>
             <?php endwhile; ?>
         </div>
+    </div>
 
 </section>
