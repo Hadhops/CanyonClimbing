@@ -14,6 +14,15 @@ $args = array(
 
 $link = get_post_type_archive_link( $post_type );
 
+// Post types without an archive (Programs) are listed on a page of the same
+// slug instead, e.g. the Programs page at /programs/.
+if( ! $link ) {
+    $post_type_object = get_post_type_object( $post_type );
+    $slug = ( $post_type_object && ! empty( $post_type_object->rewrite['slug'] ) ) ? $post_type_object->rewrite['slug'] : $post_type;
+    $listing_page = get_page_by_path( $slug );
+    if( $listing_page && 'publish' === $listing_page->post_status ) $link = get_permalink( $listing_page );
+}
+
 if($post_type == 'post' && is_array($category) && $category){
     $args['tax_query'] = array( array (
         'taxonomy' => 'category',
@@ -38,6 +47,12 @@ if($post_type == 'post' && is_array($category) && $category){
 
 $query = new WP_Query($args);
 
+// Only offer "View all" when there is more to see than this block shows,
+// and never as a link back to the page it is on.
+$show_view_all = $link
+    && $query->found_posts > $query->post_count
+    && untrailingslashit( $link ) !== untrailingslashit( get_permalink( get_queried_object_id() ) );
+
 ?>
 
 <?php if( $query->have_posts() ): ?>
@@ -46,19 +61,19 @@ $query = new WP_Query($args);
         <div class="row align-items-center justify-content-center">
 
             <div class="col-12">
-                <div class="row align-items-center justify-content-left">
+                <div class="row align-items-start justify-content-left">
 
                     <div class="col-12 mb-4">
                         <h2><?= $title; ?></h2>
-                        <p class="large-body"><?= $subtitle; ?></p>
+                        <p><?= $subtitle; ?></p>
                     </div>
                     <div class="w-100"></div>
                     <?php while( $query->have_posts() ) : $query->the_post(); 
                     get_template_part( 'template-parts/components/comp', 'news-tile', array( 'index' => $query->current_post + 1 ) );
                     endwhile; ?>
-                    <?php if($link): ?>
+                    <?php if($show_view_all): ?>
                     <div class="col-12 text-center text-md-end">
-                        <a href="<?= esc_url( $link ); ?>" class="btn">All</a>
+                        <a href="<?= esc_url( $link ); ?>" class="btn">View all</a>
                     </div>
                     <?php endif; ?>
                 </div>
