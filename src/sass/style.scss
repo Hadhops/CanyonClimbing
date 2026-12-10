@@ -26,9 +26,9 @@ Tags: acf, sass, bootstrap
 --------------------------------------------------------------*/
 
 :root{
-  --section-spacing: 100px;
+  --section-spacing: 140px;
   @include media-breakpoint-down(sm){
-    --section-spacing: 45px;
+    --section-spacing: 80px;
   }
   --body-background: #{$colour-l-yellow};
   --img-bg: #{$colour-yellow};
