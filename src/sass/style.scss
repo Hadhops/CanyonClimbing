@@ -52,7 +52,7 @@ body{
   color:$colour-font-default;
   background-color: $colour-l-yellow;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.35rem;
   &.no-scroll{
     overflow: hidden;
@@ -68,11 +68,7 @@ body{
 // own weight by class, which outranks this.
 p,
 .content-style li{
-  font-weight: 500;
-}
-// Link tile labels are paragraphs but read as titles
-.link-tile p{
-  font-weight: inherit;
+  font-weight: 400;
 }
 
 .row{
@@ -203,6 +199,7 @@ h2 strong, h3 strong, h4 strong{
 // Also "Large paragraph" in the editor's Formats menu (inc/basic-wp-setup.php)
 .large-body{
   font-size: 1.5rem;
+  font-weight: 400;
   line-height: 130%;
   @include media-breakpoint-down(sm){
     font-size: 1.2rem;
@@ -358,6 +355,9 @@ hr{
 
   p{
     @extend .large-body;
+    // Link tile labels borrow the large size but read as titles, so keep
+    // the tile's bold weight rather than the 400 from .large-body
+    font-weight: inherit;
   }
 
   img{
