@@ -66,6 +66,17 @@ endif;
                                 </button>
 
                             </div>
+                            <?php $header_menu = get_field('show_header_menu', 'option') ? get_field('header_menu', 'option') : array(); ?>
+                            <?php if ( is_array( $header_menu ) && $header_menu ) : ?>
+                            <ul class="header-nav__menu">
+                                <?php foreach ( $header_menu as $row ) :
+                                    $link = $row['link'] ?? null;
+                                    if ( empty( $link['url'] ) || empty( $link['title'] ) ) continue;
+                                ?>
+                                <li><a href="<?= esc_url( $link['url'] ); ?>"<?= $link['target'] ? ' target="' . esc_attr( $link['target'] ) . '" rel="noopener"' : ''; ?>><?= esc_html( $link['title'] ); ?></a></li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
