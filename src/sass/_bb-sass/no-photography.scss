@@ -58,8 +58,10 @@ a:hover .type-arrow{
     margin: 40px 0 50px;
   }
   &__sub{
-    max-width: 34rem;
     margin: 0;
+    @include media-breakpoint-up(md){
+      max-width: 66%;
+    }
   }
   &__rule-bottom{
     margin-top: 60px;
