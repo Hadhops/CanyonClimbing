@@ -325,53 +325,6 @@ hr{
       transform: scale(1.1);
     }
   }
-
-  &--publications{
-    --publication-height: 400px;
-
-    height: unset;
-    display: block;
-    padding: 0;
-    background: none;
-
-    &:after{
-      display: none;
-    }
-    
-    &:before{
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--publication-height);
-      background: $colour-yellow;
-    }
-
-    img{
-      all: unset;
-      height: var(--publication-height);
-      width: 100%;
-      object-fit: cover;
-      overflow: hidden;
-      display: block;
-      position: relative;
-      @include transition(0.12s);
-    }
-
-    .news-tile__title{
-      padding-left: 0;
-      padding-right: 0;
-      background: none;
-    }
-
-    &:hover{
-      img{
-        transform: translate(15px, -15px);
-      }
-    }
-
-  }
 }
 
 .link-tile{

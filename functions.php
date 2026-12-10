@@ -75,20 +75,6 @@ require get_template_directory() . '/inc/photography.php';
  */
 require get_template_directory() . '/inc/basic-wp-setup.php';
 
-// redirect to ACF file URL for publications
-function redirect_to_acf_file_url() {
- if(is_singular( 'publications' )){
-	$file_url = get_field('publication_file', get_the_ID());
-	if (!empty($file_url) && is_string( $file_url ) ) {
-		wp_redirect( esc_url( $file_url ), 301);
-		exit;
-	}
-  }
-}
-
-add_action( 'template_redirect', 'redirect_to_acf_file_url' );
-
-
 /* YOAST fix homepage title
  */
 add_filter('wpseo_title', function($title) {
