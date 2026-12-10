@@ -281,3 +281,14 @@ $header-padding: 15px;
   line-height: 1.5rem;
   color: #fff;
 }
+// Opening hours printed from Site Information > Business Details.
+// The menu and footer have always shown the hours in capitals.
+.menu-footer,
+.site-footer{
+  .opening-hours{
+    text-transform: uppercase;
+    strong{
+      text-transform: none;
+    }
+  }
+}

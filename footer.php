@@ -24,6 +24,7 @@ $footerlinks = get_field('footer_links', 'options');
 				</div>
 				<div class="col-md-3 col-7">
 					<?php the_field('footer_contact', 'options'); ?>
+					<?= canyon_opening_hours_html( array( 'label' => 'Open hours', 'note' => false ) ); ?>
 				</div>
 				<div class="col-md-6 mt-4 mt-md-0"><p class="h4"><?php the_field('footer_acknowledgement', 'options'); ?></p></div>
 			</div>

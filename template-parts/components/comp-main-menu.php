@@ -35,6 +35,7 @@ $box_links = array_slice($box_links, 0, 4);
                 ?>
         <div class="menu-footer">
           <?php the_field('menu_contact', 'options'); ?>
+          <?= canyon_opening_hours_html( array( 'label' => 'OPEN HOURS', 'note' => false ) ); ?>
         </div>
       </div>
 

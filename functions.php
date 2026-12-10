@@ -70,6 +70,11 @@ require get_template_directory() . '/inc/acf.php';
  */
 require get_template_directory() . '/inc/photography.php';
 
+/**
+ * Business details: opening hours, address and contact, with shortcodes and structured data.
+ */
+require get_template_directory() . '/inc/business-details.php';
+
 
  /* Basic WP Setup (remove comments, no gutenberg etc.)
  */
