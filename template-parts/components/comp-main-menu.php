@@ -43,7 +43,7 @@ $box_links = array_slice($box_links, 0, 4);
           <?php foreach ($box_links as $box): $id = $box->ID; ?>
           <li>
             <a href="<?= $box->url; ?>" class="box-links__content">
-                <?php if(canyon_has_photography()) echo wp_get_attachment_image(get_field('image', $id), 'full'); ?>
+                <?= wp_get_attachment_image(get_field('image', $id), 'full'); ?>
                 <h3><?= $box->title; ?></h3>
                 <p><?php the_field('description', $id); ?></p>
             </a>
