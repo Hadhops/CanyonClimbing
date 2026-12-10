@@ -158,3 +158,26 @@ function qu_tinymce_formatting( $settings ) {
 add_filter( 'tiny_mce_before_init', 'qu_tinymce_formatting' );
 
 
+
+/**
+ * Show the Formats menu (Small, Large paragraph) on the first row of every
+ * ACF wysiwyg toolbar. ACF's Full toolbar puts it on the second row, which
+ * stays hidden until the toolbar toggle is clicked, and its Basic toolbar
+ * leaves it out entirely.
+ */
+function canyon_acf_toolbar_formats( $toolbars ) {
+	foreach ( $toolbars as $name => $rows ) {
+		// take it off any row it is already on
+		foreach ( $rows as $i => $buttons ) {
+			$toolbars[ $name ][ $i ] = array_values( array_diff( $buttons, array( 'styleselect' ) ) );
+		}
+
+		// then add it to row 1, straight after the Paragraph dropdown if present
+		$row = isset( $toolbars[ $name ][1] ) ? $toolbars[ $name ][1] : array();
+		$at  = array_search( 'formatselect', $row, true );
+		array_splice( $row, false === $at ? 0 : $at + 1, 0, 'styleselect' );
+		$toolbars[ $name ][1] = $row;
+	}
+	return $toolbars;
+}
+add_filter( 'acf/fields/wysiwyg/toolbars', 'canyon_acf_toolbar_formats' );
