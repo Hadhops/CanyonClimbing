@@ -102,7 +102,7 @@ function waiver_fab_html() {
                 <path id="fab-text-circle"
                     d="M 60,60 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/>
             </defs>
-            <text font-size="20" font-weight="500" fill="black" letter-spacing="3.2">
+            <text font-size="20" font-weight="500" fill="black" letter-spacing="1">
                 <textPath href="#fab-text-circle" startOffset="0%">
                     FILL OUT WAIVER • 
                 </textPath>
