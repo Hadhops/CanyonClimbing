@@ -4,7 +4,6 @@ $title = get_sub_field('title');
 $subtitle = get_sub_field('subtitle');
 $post_type = get_sub_field('post_type');
 $category = get_sub_field('category');
-$event_cat = get_sub_field('event_category');
 $posts_per_page = get_sub_field('number_of_posts');
 
 $args = array(
@@ -34,15 +33,6 @@ if($post_type == 'post' && is_array($category) && $category){
     $term_link = get_term_link( $category[0], 'category' );
     if( ! is_wp_error( $term_link ) ) $link = $term_link;
 
-} else if($post_type == 'events' && is_array($event_cat) && $event_cat){ 
-    $args['tax_query'] = array( array (
-        'taxonomy' => 'events_categories',
-        'field' => 'term_id',
-        'terms' => $event_cat,
-    ));
-
-    $term_link = get_term_link( $event_cat[0], 'events_categories' );
-    if( ! is_wp_error( $term_link ) ) $link = $term_link;
 }
 
 $query = new WP_Query($args);

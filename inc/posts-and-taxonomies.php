@@ -6,129 +6,26 @@
 */
 
 add_action( 'init', 'cp_change_post_object' );
-// Change dashboard Posts to News
+// Change dashboard Posts to News and events
 function cp_change_post_object() {
     $get_post_type = get_post_type_object('post');
     $labels = $get_post_type->labels;
-        $labels->name = 'News';
-        $labels->singular_name = 'News';
-        $labels->add_new = 'Add News';
-        $labels->add_new_item = 'Add News';
-        $labels->edit_item = 'Edit News';
-        $labels->new_item = 'News';
-        $labels->view_item = 'View News';
-        $labels->search_items = 'Search News';
-        $labels->not_found = 'No News found';
-        $labels->not_found_in_trash = 'No News found in Trash';
-        $labels->all_items = 'All News';
-        $labels->menu_name = 'News';
-        $labels->name_admin_bar = 'News';
+        $labels->name = 'News and events';
+        $labels->singular_name = 'News and events post';
+        $labels->add_new = 'Add New';
+        $labels->add_new_item = 'Add News or Event';
+        $labels->edit_item = 'Edit News or Event';
+        $labels->new_item = 'News or Event';
+        $labels->view_item = 'View News or Event';
+        $labels->view_items = 'View News and events';
+        $labels->search_items = 'Search News and events';
+        $labels->not_found = 'No news or events found';
+        $labels->not_found_in_trash = 'No news or events found in Trash';
+        $labels->all_items = 'All News and events';
+        $labels->archives = 'News and events';
+        $labels->menu_name = 'News and events';
+        $labels->name_admin_bar = 'News or Event';
 }
-
-
-// Register Custom Event
-function events_post_type_generate() {
-
-	$labels = array(
-		'name'                  => _x( 'Events', 'Event General Name', 'canyon' ),
-		'singular_name'         => _x( 'Event', 'Event Singular Name', 'canyon' ),
-		'menu_name'             => __( 'Events', 'canyon' ),
-		'name_admin_bar'        => __( 'Event', 'canyon' ),
-		'archives'              => __( 'Item Archives', 'canyon' ),
-		'parent_item_colon'     => __( 'Parent Item:', 'canyon' ),
-		'all_items'             => __( 'All Items', 'canyon' ),
-		'add_new_item'          => __( 'Add New Item', 'canyon' ),
-		'add_new'               => __( 'Add New', 'canyon' ),
-		'new_item'              => __( 'New Item', 'canyon' ),
-		'edit_item'             => __( 'Edit Item', 'canyon' ),
-		'update_item'           => __( 'Update Item', 'canyon' ),
-		'view_item'             => __( 'View Item', 'canyon' ),
-		'search_items'          => __( 'Search Item', 'canyon' ),
-		'not_found'             => __( 'Not found', 'canyon' ),
-		'not_found_in_trash'    => __( 'Not found in Trash', 'canyon' ),
-		'featured_image'        => __( 'Featured Image', 'canyon' ),
-		'set_featured_image'    => __( 'Set featured image', 'canyon' ),
-		'remove_featured_image' => __( 'Remove featured image', 'canyon' ),
-		'use_featured_image'    => __( 'Use as featured image', 'canyon' ),
-		'insert_into_item'      => __( 'Insert into item', 'canyon' ),
-		'uploaded_to_this_item' => __( 'Uploaded to this item', 'canyon' ),
-		'items_list'            => __( 'Items list', 'canyon' ),
-		'items_list_navigation' => __( 'Items list navigation', 'canyon' ),
-		'filter_items_list'     => __( 'Filter items list', 'canyon' ),
-	);
-	$rewrite = array(
-		'slug'                  => 'events',
-		'with_front'            => false,
-		'pages'                 => true,
-		'feeds'                 => true,
-	);
-	$args = array(
-		'label'                 => __( 'Event', 'canyon' ),
-		'description'           => __( 'Events', 'canyon' ),
-		'labels'                => $labels,
-		'supports'              => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', ),
-		'taxonomies'            => array( 'events_categories' ),
-		'hierarchical'          => true,
-		'public'                => true,
-		'show_ui'               => true,
-		'show_in_menu'          => true,
-		'menu_position'         => 20,
-		'menu_icon'             => 'dashicons-calendar',
-		'show_in_admin_bar'     => true,
-		'show_in_nav_menus'     => true,
-		'can_export'            => true,
-		'has_archive'           => true,
-		'exclude_from_search'   => false,
-		'publicly_queryable'    => true,
-		'rewrite'               => $rewrite,
-		'capability_type'       => 'post',
-	);
-	register_post_type( 'events', $args );
-
-}
-add_action( 'init', 'events_post_type_generate', 0 );
-
-
-
-// Register Custom Event Category
-function events_cat_taxonomy() {
-
-	$labels = array(
-		'name'                       => _x( 'Event Categories', 'Event Category General Name', 'canyon' ),
-		'singular_name'              => _x( 'Event Category', 'Event Category Singular Name', 'canyon' ),
-		'menu_name'                  => __( 'Event Category', 'canyon' ),
-		'all_items'                  => __( 'All Items', 'canyon' ),
-		'parent_item'                => __( 'Parent Item', 'canyon' ),
-		'parent_item_colon'          => __( 'Parent Item:', 'canyon' ),
-		'new_item_name'              => __( 'New Item Name', 'canyon' ),
-		'add_new_item'               => __( 'Add New Item', 'canyon' ),
-		'edit_item'                  => __( 'Edit Item', 'canyon' ),
-		'update_item'                => __( 'Update Item', 'canyon' ),
-		'view_item'                  => __( 'View Item', 'canyon' ),
-		'separate_items_with_commas' => __( 'Separate items with commas', 'canyon' ),
-		'add_or_remove_items'        => __( 'Add or remove items', 'canyon' ),
-		'choose_from_most_used'      => __( 'Choose from the most used', 'canyon' ),
-		'popular_items'              => __( 'Popular Items', 'canyon' ),
-		'search_items'               => __( 'Search Items', 'canyon' ),
-		'not_found'                  => __( 'Not Found', 'canyon' ),
-		'no_terms'                   => __( 'No items', 'canyon' ),
-		'items_list'                 => __( 'Items list', 'canyon' ),
-		'items_list_navigation'      => __( 'Items list navigation', 'canyon' ),
-	);
-	$args = array(
-		'labels'                     => $labels,
-		'hierarchical'               => true,
-		'public'                     => true,
-		'show_ui'                    => true,
-		'show_admin_column'          => true,
-		'show_in_nav_menus'          => true,
-		'show_tagcloud'              => true,
-	);
-	register_taxonomy( 'events_categories', array( 'events' ), $args );
-
-}
-add_action( 'init', 'events_cat_taxonomy', 0 );
-
 
 
 // Register Custom Post Type Programs
@@ -230,14 +127,103 @@ add_action( 'init', 'canyon_migrate_publications_to_programs', 20 );
 /**
  * The Post List block's "Post Type" choices, kept in code so they match the
  * post types the theme registers (the copy saved in the database still lists
- * the removed Wyverns and Publications types).
+ * the removed Wyverns, Publications and Events types).
  */
 function canyon_post_list_post_type_choices( $field ) {
 	$field['choices'] = array(
-		'post'     => 'News',
-		'events'   => 'Events',
+		'post'     => 'News and events',
 		'programs' => 'Programs',
 	);
 	return $field;
 }
 add_filter( 'acf/load_field/name=post_type', 'canyon_post_list_post_type_choices' );
+
+
+/**
+ * One-off move from the old Events post type to News and events (posts).
+ *
+ * Runs once per site the first time this code loads there, then records that
+ * it has run. Each event becomes a post in an "Events" category, so nothing is
+ * lost. Post List blocks that listed events list News and events instead, the
+ * empty event categories are removed and permalinks are refreshed.
+ */
+function canyon_migrate_events_to_posts() {
+	if ( get_option( 'canyon_events_migrated' ) ) {
+		return;
+	}
+
+	global $wpdb;
+
+	$event_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'events'" );
+	if ( $event_ids ) {
+		$term = term_exists( 'events', 'category' );
+		if ( ! $term ) {
+			$term = wp_insert_term( 'Events', 'category', array( 'slug' => 'events' ) );
+		}
+		$term_id = is_array( $term ) ? (int) $term['term_id'] : (int) $term;
+
+		foreach ( $event_ids as $id ) {
+			$wpdb->update( $wpdb->posts, array( 'post_type' => 'post' ), array( 'ID' => $id ) );
+			clean_post_cache( $id );
+			if ( $term_id ) {
+				wp_set_post_terms( $id, array( $term_id ), 'category', false );
+			}
+		}
+	}
+
+	$wpdb->query( $wpdb->prepare(
+		"UPDATE {$wpdb->postmeta} SET meta_value = %s WHERE meta_value = %s AND meta_key LIKE %s",
+		'post',
+		'events',
+		$wpdb->esc_like( 'page_builder_' ) . '%' . $wpdb->esc_like( '_post_type' )
+	) );
+
+	// The events_categories taxonomy is no longer registered, so remove its
+	// terms directly.
+	$term_ids = $wpdb->get_col( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = 'events_categories'" );
+	if ( $term_ids ) {
+		$tt_ids = $wpdb->get_col( "SELECT term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = 'events_categories'" );
+		$wpdb->query( "DELETE FROM {$wpdb->term_relationships} WHERE term_taxonomy_id IN (" . implode( ',', array_map( 'intval', $tt_ids ) ) . ')' );
+		$wpdb->query( "DELETE FROM {$wpdb->term_taxonomy} WHERE taxonomy = 'events_categories'" );
+		foreach ( $term_ids as $tid ) {
+			if ( ! $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->term_taxonomy} WHERE term_id = %d", $tid ) ) ) {
+				$wpdb->delete( $wpdb->terms, array( 'term_id' => (int) $tid ) );
+				$wpdb->delete( $wpdb->termmeta, array( 'term_id' => (int) $tid ) );
+			}
+		}
+	}
+
+	flush_rewrite_rules( false );
+	update_option( 'canyon_events_migrated', 1 );
+}
+add_action( 'init', 'canyon_migrate_events_to_posts', 20 );
+
+
+/**
+ * Old Events URLs: /events/<name>/ goes to the post it became, and /events/
+ * or a name that no longer exists goes to the News and events page.
+ */
+function canyon_redirect_old_events_urls() {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( ! preg_match( '#^events(?:/([^/]+))?#', $path, $m ) ) {
+		return;
+	}
+	$target = '';
+	if ( ! empty( $m[1] ) ) {
+		$found = get_posts( array( 'name' => sanitize_title( $m[1] ), 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1 ) );
+		if ( $found ) {
+			$target = get_permalink( $found[0] );
+		}
+	}
+	if ( ! $target && get_option( 'page_for_posts' ) ) {
+		$target = get_permalink( get_option( 'page_for_posts' ) );
+	}
+	if ( $target ) {
+		wp_safe_redirect( $target, 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'canyon_redirect_old_events_urls' );

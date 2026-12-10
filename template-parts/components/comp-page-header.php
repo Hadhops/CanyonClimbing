@@ -39,7 +39,7 @@ $title = get_field('title_override') ?: $title;
 
 
 //Header type
-$is_small_header = get_field('plain_header') || is_singular( array('post', 'events', 'programs') ) || is_home() || is_archive() || is_search() || is_404();
+$is_small_header = get_field('plain_header') || is_singular( array('post', 'programs') ) || is_home() || is_archive() || is_search() || is_404();
 $is_wide_header = get_field('is_wide_header');
 $is_centered_header = get_field('is_centered_header');
 
