@@ -12,8 +12,9 @@ $class = get_sub_field('block_class');
 $row_id = get_sub_field('row_id');
 $section_class = 'block-basic';
 
-// Narrow starts at the left edge of the Accordion and Price Table column
-$col_class = $is_wide ? 'col-xl-9 col-md-11' : 'col-lg-7 col-md-9 block-basic__col--inset';
+// Wide fills the content width, like most other blocks; Narrow matches
+// the Accordion and Price Table column
+$col_class = $is_wide ? 'col-12' : 'col-12 col-xxl-9 block-basic__col--inset';
 
 ?>
 

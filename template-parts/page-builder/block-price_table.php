@@ -46,12 +46,12 @@ $count = count( $columns );
         <div class="row justify-content-center">
 
             <?php if ( $intro ) : ?>
-            <div class="col-xxl-9 col-md-10 mb-5 content-style">
+            <div class="col-12 col-xxl-9 mb-5 content-style">
                 <?= $intro; ?>
             </div>
             <?php endif; ?>
 
-            <div class="col-xxl-9 col-md-10">
+            <div class="col-12 col-xxl-9">
                 <table class="price-table price-table--cols-<?= (int) $count; ?>">
                     <thead>
                         <tr>

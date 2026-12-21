@@ -8,7 +8,7 @@ $intro = get_sub_field('intro');
     <?php if($intro): ?>
     <div class="container">
         <div class="row align-items-center justify-content-left">
-            <div class="col-xxl-9 col-md-10 mb-5 content-style">
+            <div class="col-12 col-xxl-9 mb-5 content-style">
                 <?= $intro; ?>
             </div>
         </div>
