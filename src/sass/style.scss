@@ -200,6 +200,12 @@ h2 strong, h3 strong, h4 strong{
   }
 
 
+// Text highlighted with the cursor
+::selection{
+  background: #733435;
+  color: $colour-l-yellow;
+}
+
 // Also "Large paragraph" in the editor's Formats menu (inc/basic-wp-setup.php)
 .large-body{
   font-size: 1.5rem;
