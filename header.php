@@ -16,6 +16,10 @@ if(get_field('plain_header')):
     $body_classes .= 'plain-header';
 endif;
 
+// Hamburger and menu overlay. Only an explicit "off" hides them, so the menu
+// stays put on a site where the field has not been set up or saved yet.
+$show_main_menu = false !== get_field('show_main_menu', 'option');
+
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -70,11 +74,13 @@ endif;
                                 </a>
                                 <?php endforeach; endif; ?>
 
+                                <?php if ( $show_main_menu ) : ?>
                                 <button data-toggle-main-menu class="btn btn--basic header-nav__hamburger"
                                     aria-expanded="false" aria-controls="main-menu-panel">
                                     <span class="header-nav__hamburger-label">Menu</span>
                                     <img src="<?= get_template_directory_uri() . '/static/hamburger.svg'; ?>" alt="">
                                 </button>
+                                <?php endif; ?>
 
                             </div>
                             <?php $header_menu = get_field('show_header_menu', 'option') ? get_field('header_menu', 'option') : array(); ?>
@@ -93,7 +99,7 @@ endif;
                 </div>
             </nav>            
             
-            <?php get_template_part('template-parts/components/comp', 'main-menu'); ?>
+            <?php if ( $show_main_menu ) get_template_part('template-parts/components/comp', 'main-menu'); ?>
 
         </header><!-- #masthead -->
 

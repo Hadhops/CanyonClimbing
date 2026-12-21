@@ -11,17 +11,21 @@
 
 $footerlinks = get_field('footer_links', 'options');
 
+// Only an explicit "off" hides the menu, as with Show Main Menu in header.php
+$show_footer_menu = false !== get_field('show_footer_menu', 'option');
+
 ?>
 
 	</div><!-- #content -->
 
 	<footer id="colophon" class="site-footer">
 		<div class="container">
-			<div class="row site-footer__top">
+			<div class="row justify-content-between site-footer__top">
 				<div class="col-lg-3 col-md-6 col-12 site-footer__brand">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><img class="site-footer__logo" src="<?= get_stylesheet_directory_uri(); ?>/static/logos/Canyon_Logo_Colour.svg" alt="Canyon Logo"></a>
 					<?php get_template_part('template-parts/components/comp', 'social-icons'); ?>
 				</div>
+				<?php if ( $show_footer_menu ) : ?>
 				<nav class="col-lg-6 col-md-6 col-12 site-footer__nav" aria-label="<?php esc_attr_e( 'Footer', 'canyon' ); ?>">
 					<?php
 					wp_nav_menu( array(
@@ -33,6 +37,7 @@ $footerlinks = get_field('footer_links', 'options');
 					) );
 					?>
 				</nav>
+				<?php endif; ?>
 				<div class="col-lg-3 col-md-6 col-12 site-footer__contact">
 					<?php the_field('footer_contact', 'options'); ?>
 					<?= canyon_opening_hours_html( array( 'label' => 'Open hours', 'note' => false ) ); ?>
