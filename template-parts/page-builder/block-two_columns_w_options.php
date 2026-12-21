@@ -13,7 +13,6 @@ $button = get_sub_field('button');
 $is_flipped_columns = get_sub_field('flip_columns');
 $is_narrow = get_sub_field('narrow');
 $content_not_image = get_sub_field('image_or_content');
-$is_full = get_sub_field('is_full_height');
 $has_intro_copy = get_sub_field('intro_copy');
 $corner_element = get_sub_field('corner_element');
 
@@ -23,7 +22,6 @@ $popover_button = get_sub_field('popover_button');
 $popover_content = get_sub_field('popover_content');
 
 $section_class = 'block-two_col';
-if($is_full) $section_class .= ' block-two_col--full';
 
 ?>
 

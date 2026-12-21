@@ -5,16 +5,15 @@ $link = get_sub_field('link');
 
 
 //settings
-$is_full = get_sub_field('is_full_height');
 $is_wide = get_sub_field('is_wide');
 
 //styling classes
 $class = get_sub_field('block_class');
 $row_id = get_sub_field('row_id');
 $section_class = 'block-basic';
-if($is_full) $section_class .= ' block-basic--full';
 
-$col_class = $is_wide ? 'col-xl-9 col-md-11' : 'col-lg-7 col-md-9';
+// Narrow starts at the left edge of the Accordion and Price Table column
+$col_class = $is_wide ? 'col-xl-9 col-md-11' : 'col-lg-7 col-md-9 block-basic__col--inset';
 
 ?>
 

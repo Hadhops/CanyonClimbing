@@ -5,9 +5,15 @@
     // &--top{
     //     margin-top: calc(var(--section-spacing) * 0.5) !important;
     // }
-    &--full{
-        .row{
-            min-height: calc(100vh - (var(--section-spacing) * 2));
+
+    // Same left offset as the centred col-md-10 col-xxl-9 column used by
+    // the Accordion and Price Table blocks
+    &__col--inset{
+        @include media-breakpoint-up(md){
+            margin-left: 8.333333%;
+        }
+        @include media-breakpoint-up(xxl){
+            margin-left: 12.5%;
         }
     }
 }
