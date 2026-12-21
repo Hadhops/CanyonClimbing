@@ -99,24 +99,49 @@ function waiver_fab_enqueue() {
 add_action( 'wp_enqueue_scripts', 'waiver_fab_enqueue' );
 
 function waiver_fab_html() {
-    // ✏️ Change the href below to your waiver page URL
-    echo '
-    <a class="waiver-fab" data-redpoint="lightbox" data-lightboxcolor="#F2BD24" data-lightboxurl="https://portal3.climbing-gym.com/lightbox/uptown/agreements/waiver" href="https://portal3.climbing-gym.com/uptown/agreements/waiver" aria-label="Fill out waiver">
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    // Edited in Site Information > Floating Button.
+    if ( ! get_field( 'fab_show', 'option' ) ) {
+        return;
+    }
+    $text     = trim( (string) get_field( 'fab_text', 'option' ) );
+    $icon     = trim( (string) get_field( 'fab_icon', 'option' ) );
+    $link     = get_field( 'fab_link', 'option' );
+    $lightbox = trim( (string) get_field( 'fab_lightbox_url', 'option' ) );
+    $url      = ! empty( $link['url'] ) ? $link['url'] : $lightbox;
+    if ( ! $url || ! $text ) {
+        return;
+    }
+    $label = ! empty( $link['title'] ) ? $link['title'] : $text;
+
+    // Short wording repeats ("BOOK NOW • BOOK NOW •") so the ring stays
+    // evenly filled instead of spreading a few letters far apart.
+    $repeats = max( 1, (int) ceil( 14 / ( mb_strlen( $text ) + 3 ) ) );
+    $ring    = implode( ' ', array_fill( 0, $repeats, esc_html( $text ) . ' &#8226;' ) );
+
+    $attrs = 'class="waiver-fab" href="' . esc_url( $url ) . '" aria-label="' . esc_attr( $label ) . '"';
+    if ( $lightbox ) {
+        $attrs .= ' data-redpoint="lightbox" data-lightboxcolor="#F2BD24" data-lightboxurl="' . esc_url( $lightbox ) . '"';
+    }
+    if ( ! empty( $link['target'] ) ) {
+        $attrs .= ' target="' . esc_attr( $link['target'] ) . '" rel="noopener"';
+    }
+    ?>
+    <a <?= $attrs; ?>>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
                 <path id="fab-text-circle"
                     d="M 60,60 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/>
             </defs>
+            <?php /* textLength spreads any wording evenly around the whole circle. */ ?>
             <text font-size="20" font-weight="500" fill="black" letter-spacing="1">
-                <textPath href="#fab-text-circle" startOffset="0%">
-                    FILL OUT WAIVER • 
-                </textPath>
+                <textPath href="#fab-text-circle" startOffset="0%" textLength="236" lengthAdjust="spacing"><?= $ring; ?></textPath>
             </text>
-            <!-- Pencil icon in the centre -->
+            <?php if ( $icon ) : ?>
             <text x="60" y="70" text-anchor="middle"
-                  font-size="30" fill="black" font-family="sans-serif">✎</text>
+                  font-size="30" fill="black" font-family="sans-serif"><?= esc_html( $icon ); ?></text>
+            <?php endif; ?>
         </svg>
     </a>
-    ';
+    <?php
 }
 add_action( 'wp_footer', 'waiver_fab_html' );
