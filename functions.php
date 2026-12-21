@@ -104,7 +104,8 @@ function waiver_fab_html() {
         return;
     }
     $text     = trim( (string) get_field( 'fab_text', 'option' ) );
-    $icon     = trim( (string) get_field( 'fab_icon', 'option' ) );
+    $icon_id  = (int) get_field( 'fab_icon', 'option' );
+    $icon_url = $icon_id ? wp_get_attachment_image_url( $icon_id, 'medium' ) : '';
     $link     = get_field( 'fab_link', 'option' );
     $lightbox = trim( (string) get_field( 'fab_lightbox_url', 'option' ) );
     $url      = ! empty( $link['url'] ) ? $link['url'] : $lightbox;
@@ -136,9 +137,8 @@ function waiver_fab_html() {
             <text font-size="20" font-weight="500" fill="black" letter-spacing="1">
                 <textPath href="#fab-text-circle" startOffset="0%" textLength="236" lengthAdjust="spacing"><?= $ring; ?></textPath>
             </text>
-            <?php if ( $icon ) : ?>
-            <text x="60" y="70" text-anchor="middle"
-                  font-size="30" fill="black" font-family="sans-serif"><?= esc_html( $icon ); ?></text>
+            <?php if ( $icon_url ) : ?>
+            <image href="<?= esc_url( $icon_url ); ?>" x="45" y="45" width="30" height="30" preserveAspectRatio="xMidYMid meet"/>
             <?php endif; ?>
         </svg>
     </a>
