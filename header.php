@@ -27,7 +27,7 @@ endif;
     <link rel="icon" type="image/png" href="<?php echo esc_url( get_template_directory_uri() . '/static/favicon.png' ); ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://portal3.climbing-gym.com">
+    <link rel="preconnect" href="https://portal.canyonclimbing.com.au">
 
     <?php wp_head(); ?>
 

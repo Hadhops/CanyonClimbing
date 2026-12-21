@@ -34,7 +34,7 @@ function canyon_scripts() {
 	// null version so no ?ver= is appended to a third party URL.
 	wp_enqueue_script(
 		'redpoint-embed',
-		'https://portal3.climbing-gym.com/js/embed.js',
+		'https://portal.canyonclimbing.com.au/js/embed.js',
 		array(),
 		null,
 		array( 'strategy' => 'defer', 'in_footer' => false )
