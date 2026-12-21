@@ -1,0 +1,85 @@
+.price-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.5rem;
+    line-height: 130%;
+
+    th, td{
+        padding: 1.5rem 0.5rem;
+        vertical-align: middle;
+        font-weight: 400;
+    }
+
+    th:first-child{ padding-left: 0; }
+    th:last-child, td:last-child{ padding-right: 0; }
+
+    thead th{
+        padding-top: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        white-space: normal;
+    }
+
+    tbody tr{
+        border-bottom: 2px solid $black;
+    }
+
+    &__label{
+        text-align: left;
+    }
+
+    &__value{
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    &--cols-1 &__value{ width: 30%; }
+    &--cols-2 &__value{ width: 25%; }
+    &--cols-3 &__value{ width: 20%; }
+    &--cols-4 &__value{ width: 15%; }
+
+    &__note{
+        margin: 1.5rem 0 0;
+        font-size: 1rem;
+    }
+
+    @include media-breakpoint-down(md){
+        font-size: 1.2rem;
+
+        thead th{ font-size: 1rem; }
+
+        &--cols-3{
+            font-size: 1rem;
+            thead th{ font-size: 0.875rem; letter-spacing: 0.05em; }
+        }
+    }
+
+    // Four value columns get the compact sizing below desktop widths
+    @include media-breakpoint-down(lg){
+        &--cols-4{
+            font-size: 0.875rem;
+            thead th{ font-size: 0.75rem; letter-spacing: 0; }
+            .price-table__value{ width: auto; }
+        }
+    }
+
+    @include media-breakpoint-down(sm){
+        font-size: 1rem;
+
+        th, td{ padding: 1rem 0.25rem; }
+
+        thead th{
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            white-space: normal;
+        }
+
+        &--cols-3 &__value, &--cols-4 &__value{ width: auto; }
+        &--cols-3, &--cols-4{
+            font-size: 0.875rem;
+            thead th{ font-size: 0.75rem; letter-spacing: 0; }
+        }
+    }
+}
