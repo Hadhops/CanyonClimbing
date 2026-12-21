@@ -14,3 +14,15 @@
         }
     }
 }
+
+// A narrow block introduces the block below it, so the gap between them is
+// half the usual section spacing. The margins collapse, so both sides need
+// halving. Full-bleed blocks have no margin of their own and keep the full gap.
+.page-content section.block-basic--narrow{
+    &:has(+ section:not(.block-img-bg, .block-video_mask)){
+        margin-bottom: calc(var(--section-spacing) * 0.5);
+    }
+    & + section[class^="block"]{
+        margin-top: calc(var(--section-spacing) * 0.5);
+    }
+}

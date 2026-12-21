@@ -11,6 +11,7 @@ $is_wide = get_sub_field('is_wide');
 $class = get_sub_field('block_class');
 $row_id = get_sub_field('row_id');
 $section_class = 'block-basic';
+if(!$is_wide) $section_class .= ' block-basic--narrow';
 
 // Wide fills the content width, like most other blocks; Narrow matches
 // the Accordion and Price Table column
