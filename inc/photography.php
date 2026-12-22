@@ -1,80 +1,35 @@
 <?php
 /**
- * Photography switch.
+ * Photos and the image-free design.
  *
- * The site launches without photography. Every block keeps its photo
- * version and also has a type-and-colour version; this switch decides
- * which one renders. After the photoshoot, add the images in the CMS and
- * turn "Show photography" on under Site Information. No code changes needed.
+ * Every image field is optional. A header, block or tile with an image (or
+ * video) shows it; one without uses the type-and-colour design instead.
+ * Each template decides for itself, so the two can be mixed on a page.
  *
  * @package Canyon
  */
 
 /**
- * Whether photos and video should render.
+ * Markup for a background image, or the video that replaces it.
  *
- * Defaults to false until the option is saved as on.
+ * Empty when there is neither, or when the image has been deleted from the
+ * Media Library, which tells the template to use the image-free design.
  *
- * @return bool
+ * @param int    $image_id  Attachment ID.
+ * @param string $video_url Video file URL.
+ * @return string
  */
-function canyon_has_photography() {
-	static $enabled = null;
+function canyon_media_html( $image_id, $video_url = '' ) {
+	if ( $video_url ) {
+		$poster = $image_id ? wp_get_attachment_url( $image_id ) : '';
 
-	if ( null === $enabled ) {
-		$enabled = function_exists( 'get_field' ) && (bool) get_field( 'show_photography', 'options' );
+		return '<video preload="none" playsinline autoplay muted loop'
+			. ( $poster ? ' poster="' . esc_url( $poster ) . '"' : '' ) . '>'
+			. '<source src="' . esc_url( $video_url ) . '" type="video/mp4"></video>';
 	}
 
-	return $enabled;
+	return $image_id ? wp_get_attachment_image( $image_id, 'full' ) : '';
 }
-
-/**
- * Register the switch on the Site Information options page.
- */
-function canyon_register_photography_field() {
-	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
-		return;
-	}
-
-	acf_add_local_field_group( array(
-		'key'      => 'group_canyon_photography',
-		'title'    => 'Photography',
-		'fields'   => array(
-			array(
-				'key'           => 'field_canyon_show_photography',
-				'label'         => 'Show photography',
-				'name'          => 'show_photography',
-				'type'          => 'true_false',
-				'instructions'  => 'Off: the site uses its image-free design (type, colour and brand graphics), and the video mask and image tab blocks are hidden. On: photos and video chosen in each block are shown.',
-				'ui'            => 1,
-				'default_value' => 0,
-			),
-		),
-		'location' => array(
-			array(
-				array(
-					'param'    => 'options_page',
-					'operator' => '==',
-					'value'    => 'site-info',
-				),
-			),
-		),
-		'menu_order' => 0,
-		'position'   => 'side',
-	) );
-}
-add_action( 'acf/init', 'canyon_register_photography_field' );
-
-/**
- * Add a body class so the stylesheet can switch layouts.
- *
- * @param array $classes Body classes.
- * @return array
- */
-function canyon_photography_body_class( $classes ) {
-	$classes[] = canyon_has_photography() ? 'has-photography' : 'no-photography';
-	return $classes;
-}
-add_filter( 'body_class', 'canyon_photography_body_class' );
 
 /**
  * Two-digit index for the typographic design ("01", "02" ...).

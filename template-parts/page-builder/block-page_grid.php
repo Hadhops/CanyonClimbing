@@ -26,7 +26,7 @@ $pages = get_sub_field('pages');
                             $subHeading = get_field('sub_heading');
 
                             // Featured image (thumbnail)
-                            $thumbnail = canyon_has_photography() ? get_the_post_thumbnail_url($post->ID, 'medium_large') : false;
+                            $thumbnail = get_the_post_thumbnail_url($post->ID, 'medium_large');
 
                         ?>
                             <a href="<?php echo esc_url($link); ?>" class="page-grid__item<?php if (!$thumbnail) echo ' page-grid__item--type'; ?>">

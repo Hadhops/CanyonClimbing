@@ -1,26 +1,6 @@
 <?php 
 
 /*
-Images
-*/
-
-//default
-$img_id = get_post_thumbnail_id()?: get_post_thumbnail_id(get_option( 'page_on_front' ));
-
-
-$img_html = canyon_has_photography() ? wp_get_attachment_image($img_id, 'full') : '';
-
-//video replaces image
-if(get_field("header_video") && canyon_has_photography()):
-	$placeholder = get_the_post_thumbnail_url() ?: get_the_post_thumbnail_url(get_option( 'page_on_front' ), 'full');
-
-    $video_html = '<video preload="none" playsinline autoplay muted loop poster="' . $placeholder . '">
-    <source src="' . get_field("header_video") . '" type="video/mp4">
-    </video>';
-    $img_html = $video_html;
-endif;
-
-/*
 Titles
 */
 
@@ -46,15 +26,21 @@ $is_centered_header = get_field('is_centered_header');
 
 //section class
 $section_class = 'page-header';
-if($is_small_header) $section_class .= ' page-header--plain';
 if($is_wide_header) $section_class .= ' page-header--wide';
 if($is_centered_header) $section_class .= ' page-header--centered';
 
 
 /*
+Image or video. Small headers never show one, so posts, archives and pages
+with Plain Header on always use the typographic header.
+*/
+$img_html = $is_small_header ? '' : canyon_media_html(get_post_thumbnail_id(), get_field('header_video'));
+
+
+/*
 Typographic header (image-free design, see inc/photography.php)
 */
-if(!canyon_has_photography()):
+if(!$img_html):
 
     $site_name = get_bloginfo('name');
     $parent_id = wp_get_post_parent_id(get_the_ID());
@@ -91,16 +77,14 @@ endif;
 ?>
 
 <section class="<?= $section_class; ?>">
-    <?php if(!$is_small_header): ?>
-        <div class="page-header__img">
-            <?= $img_html; ?>
-        </div>
-    <?php endif; ?>
+    <div class="page-header__img">
+        <?= $img_html; ?>
+    </div>
 	<div class="container">
-        <?php if ( is_front_page() || is_home() ) { ?>
+        <?php if ( is_front_page() ) { ?>
 		<div class="row align-items-center justify-content-center">
 			<div class="col-12 col-md-4 col-l-5">
-				<h1 <?php if(!$is_small_header) echo 'class="text-black"'; ?> ><?= $title; ?></h1>
+				<h1 class="text-black"><?= $title; ?></h1>
                 <?php 
                         $subHeading = get_field('sub_heading'); 
                         if ($subHeading) {
@@ -112,7 +96,7 @@ endif;
         <?php } else { ?>
         <div class="row align-items-center">
 			<div class="col-12 col-md-6">
-				<h1 <?php if(!$is_small_header) echo 'class="text-black"'; ?> ><?= $title; ?></h1>
+				<h1 class="text-black"><?= $title; ?></h1>
                 <?php 
                         $subHeading = get_field('sub_heading'); 
                         if ($subHeading) {

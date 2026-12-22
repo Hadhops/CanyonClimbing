@@ -1,10 +1,9 @@
 /*--------------------------------------------------------------
 # Image-free design (typographic)
-# Applies while "Show photography" is off. See inc/photography.php.
+# Used by any header, block or tile whose image field is empty, so it can
+# sit beside photos on the same page. See inc/photography.php.
 # Language: flat colour panels, hairline rules, two-digit indexes,
 # uppercase eyebrow labels, north-east arrows and large Trispace type.
-# Turning the switch on restores the photo design; nothing here needs
-# removing after the photoshoot.
 --------------------------------------------------------------*/
 
 // Shared parts
@@ -79,7 +78,7 @@ a:hover .type-arrow{
   }
 }
 
-.no-photography{
+.site-content{
 
   // Image background block: full-width colour section
   .block-img-bg--plain{
@@ -170,6 +169,20 @@ a:hover .type-arrow{
       background: $colour-yellow;
       color: $black;
     }
+    // A link with an image, in a row where another has none
+    .tall-link:not(.tall-link--plain){
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: 1 / 1;
+      padding: 22px 22px 40px;
+      h2{
+        font-family: $font-default;
+        font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+        line-height: 1.1;
+        font-weight: 700;
+      }
+    }
     .tall-link__top{
       display: flex;
       align-items: flex-start;
@@ -183,7 +196,8 @@ a:hover .type-arrow{
       font-weight: 500;
     }
     @include media-breakpoint-down(md){
-      .tall-link--plain{
+      .tall-link--plain,
+      .tall-link:not(.tall-link--plain){
         aspect-ratio: auto;
         min-height: 260px;
       }
@@ -209,6 +223,29 @@ a:hover .type-arrow{
     .page-grid__title{
       font-size: 1.35rem;
       margin: 0;
+    }
+  }
+
+  // Beside pages with an image: a colour panel the size of the photos
+  .page-grid:has(.page-grid__image) .page-grid__item--type{
+    .type-rule{
+      display: none;
+    }
+    .page-grid__index{
+      aspect-ratio: 10 / 8;
+      margin: 0;
+      padding: 18px 20px;
+      background: $colour-yellow;
+      font-size: 1.75rem;
+      line-height: 1;
+      font-weight: 500;
+    }
+    .page-grid__content{
+      margin-top: 12px;
+    }
+    .page-grid__title{
+      font-size: 1.6rem;
+      margin-bottom: 6px;
     }
   }
 
@@ -244,9 +281,40 @@ a:hover .type-arrow{
       font-size: 0.8rem;
     }
   }
-
-  // Main menu box links
-  .box-links__content{
-    background: $dark-grey;
+  // Beside tiles with an image: match their height
+  .row:has(.news-tile:not(.news-tile--type)) .news-tile--type{
+    min-height: 350px;
   }
+
+  // Image background tabs: colour behind any tab without an image
+  .block-img-bg-t__bg--plain{
+    background-color: $colour-yellow;
+  }
+  .block-img-bg--dark .block-img-bg-t__bg--plain{
+    background-color: $black;
+  }
+  .block-img-bg-t--plain{
+    .main-row{
+      min-height: 50vh;
+    }
+    .block-img-bg-t__content{
+      background: none;
+      padding: 0 0 60px;
+    }
+    // The yellow marker would not show on the yellow background
+    &:not(.block-img-bg--dark){
+      .block-img-bg-t__indicator{
+        background-color: rgba($black, 0.25);
+      }
+      .block-img-bg-t__marker,
+      .block-img-bg-t__toggles p:after{
+        background-color: $black;
+      }
+    }
+  }
+}
+
+// Main menu box links
+.main-menu .box-links__content{
+  background: $dark-grey;
 }

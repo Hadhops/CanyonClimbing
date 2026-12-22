@@ -1,11 +1,11 @@
 <?php
 
-$has_photography = canyon_has_photography();
+$thumbnail = get_the_post_thumbnail();
 
 $tile_class = 'block-post_list__tile news-tile';
 // Add post type specific class
 $tile_class .= ' news-tile--' . get_post_type();
-if(!$has_photography) $tile_class .= ' news-tile--type';
+if(!$thumbnail) $tile_class .= ' news-tile--type';
 
 $link = get_permalink();
 
@@ -27,8 +27,8 @@ $eyebrow = $index ? canyon_index($index) . ' / ' . $label : $label;
 
 <div class="col-lg-4 col-md-6 col-12 mb-4">
     <a href="<?= $link; ?>" class="<?= $tile_class; ?>">
-        <?php if($has_photography): ?>
-            <?php the_post_thumbnail(); ?>
+        <?php if($thumbnail): ?>
+            <?= $thumbnail; ?>
             <div class="news-tile__title">
                 <p class="large-body"><?php the_title(); ?></p>
             </div>

@@ -1,16 +1,23 @@
 <?php 
 
-$has_photography = canyon_has_photography();
+// Full-width photos when every link has an image. Otherwise square cards, where
+// a link with an image shows it and one without gets a colour card.
+$links = get_sub_field('links');
+$link_images = array();
+if(is_array($links)):
+    foreach($links as $row) $link_images[] = canyon_media_html($row['image'] ?? 0);
+endif;
+$is_cards = in_array('', $link_images, true);
 
 ?>
 
-<section class="block-tall_links<?php if(!$has_photography) echo ' block-tall_links--type'; ?>">
-    <div class="<?= $has_photography ? 'container-fluid' : 'container'; ?>">
-        <div class="row justify-content-center <?= $has_photography ? 'g-0' : 'g-3'; ?>">
+<section class="block-tall_links<?php if($is_cards) echo ' block-tall_links--type'; ?>">
+    <div class="<?= $is_cards ? 'container' : 'container-fluid'; ?>">
+        <div class="row justify-content-center <?= $is_cards ? 'g-3' : 'g-0'; ?>">
             
             <?php while(have_rows('links')): the_row(); 
             
-                $image = $has_photography ? wp_get_attachment_image(get_sub_field('image'), 'full') : '';
+                $image = $link_images[get_row_index() - 1];
                 $link = get_sub_field('link');
                 $link_url = $link['url'];
                 $link_title = $link['title'];
@@ -18,7 +25,7 @@ $has_photography = canyon_has_photography();
 
             ?>
 
-                <div class="col-lg-4 col-md-6<?php if($has_photography) echo ' g-0'; ?>">
+                <div class="col-lg-4 col-md-6<?php if(!$is_cards) echo ' g-0'; ?>">
                     <a href="<?= $link_url ?>" class="d-flex tall-link<?php if(!$image) echo ' tall-link--plain'; ?>" target="<?= $link_target; ?>">
                         <?= $image; ?>
                         <?php if(!$image): ?>

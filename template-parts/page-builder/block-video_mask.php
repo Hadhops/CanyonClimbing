@@ -1,11 +1,11 @@
-<?php
-// Hidden in the image-free design. See inc/photography.php.
-if ( ! canyon_has_photography() ) return;
-?>
 <?php 
 
 $video = get_sub_field('video');
 $mask_image = get_sub_field('mask_image');
+
+// This block is only a video seen through text, so it needs both files
+if(!$video || !$mask_image) return;
+
 $mask_text = get_sub_field('mask_text');
 
 $statement_1 = get_sub_field('statement_1');

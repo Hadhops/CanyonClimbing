@@ -4,7 +4,7 @@ $row_index = get_row_index();
 $row_id = get_sub_field('row_id');
 
 //content
-$image = get_sub_field('image');
+$img_html = canyon_media_html(get_sub_field('image'));
 $content = get_sub_field('subtitle');
 $second_content = get_sub_field('content');
 $button = get_sub_field('button');
@@ -55,11 +55,11 @@ $section_class = 'block-two_col';
                     <div class="col-md-7" style="position:relative;">
                         <?php if($content_not_image):
                             echo "<div class='content-style'>" . $second_content . "</div>";
-                        elseif(canyon_has_photography()):
+                        elseif($img_html):
                             $img_classs = $is_flipped_columns ? 'image-bg image-bg--flip' : 'image-bg';
-                            echo "<figure class='" . $img_classs . "'>" . wp_get_attachment_image($image, 'full') . "</figure>";
+                            echo "<figure class='" . $img_classs . "'>" . $img_html . "</figure>";
                         else:
-                            // Typographic panel, sized like the photo it stands in for.
+                            // No image: typographic panel, sized like a photo.
                             $panel_index = canyon_index(canyon_next_index('two_col'));
                             ?>
                             <div class="type-panel<?php if($is_flipped_columns) echo ' type-panel--flip'; ?>" aria-hidden="true">

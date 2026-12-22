@@ -7,17 +7,7 @@ $is_not_front_page = ! is_front_page();
 //block background image or video
 $image = get_sub_field('image');
 
-$has_photography = canyon_has_photography();
-$img_html = $has_photography ? wp_get_attachment_image($image, 'full') : '';
-
-if($has_photography && get_sub_field("video_background")):
-	$placeholder = wp_get_attachment_url($image);
-
-    $video_html = '<video preload="none" playsinline autoplay muted loop poster="' . $placeholder . '">
-    <source src="' . get_sub_field("video_background") . '" type="video/mp4">
-    </video>';
-    $img_html = $video_html;
-endif;
+$img_html = canyon_media_html($image, get_sub_field('video_background'));
 
 //block content
 $sub_title = get_sub_field('subtitle');
@@ -36,7 +26,7 @@ $popover_content = get_sub_field('popover_content');
 
 ?>
 
-<section class="block-img-bg<?php if($is_dark) echo ' block-img-bg--dark'; if(!$has_photography) echo ' block-img-bg--plain'; if($is_flipped_columns) echo ' block-img-bg--flip'; ?>"<?php if($row_id) echo ' id="' . esc_attr($row_id) . '"'; ?>>
+<section class="block-img-bg<?php if($is_dark) echo ' block-img-bg--dark'; if(!$img_html) echo ' block-img-bg--plain'; if($is_flipped_columns) echo ' block-img-bg--flip'; ?>"<?php if($row_id) echo ' id="' . esc_attr($row_id) . '"'; ?>>
 
     <figure class="block-img-bg__bg">
         <?= $img_html; ?>
@@ -44,9 +34,9 @@ $popover_content = get_sub_field('popover_content');
 
     <div class="container">
         <div class="row main-row align-items-center<?php if($is_flipped_columns) echo ' flex-row-reverse'; ?>">
-            <div class="col-md-9 col-lg-<?php if($is_not_front_page) echo $has_photography ? '6' : '8'; ?>">
+            <div class="col-md-9 col-lg-<?php if($is_not_front_page) echo $img_html ? '6' : '8'; ?>">
                 <div class="block-img-bg__content">
-                    <?php if(!$has_photography): ?><hr class="type-rule mb-5"><?php endif; ?>
+                    <?php if(!$img_html): ?><hr class="type-rule mb-5"><?php endif; ?>
                     <h2 class="block-img-bg__title mb-4"><?php the_sub_field('title'); ?></h2>
                     <?php if($sub_title): ?>
                         <div class="block-img-bg__sub-title large-body content-style">
@@ -58,7 +48,7 @@ $popover_content = get_sub_field('popover_content');
                     <?php elseif($button): ?>
                         <a class="btn mt-4<?php if($is_dark) echo ' btn--inverse'  ?>" href="<?= $button['url']; ?>" target="<?= $button['target'] ? $button['target'] : '_self'; ?>"><?= $button['title']; ?></a>
                     <?php endif; ?>
-                    <?php if(!$has_photography): ?><hr class="type-rule mt-5"><?php endif; ?>
+                    <?php if(!$img_html): ?><hr class="type-rule mt-5"><?php endif; ?>
                 </div>
             </div>
         </div>

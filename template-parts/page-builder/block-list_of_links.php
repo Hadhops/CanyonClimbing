@@ -31,7 +31,7 @@ if($row_count >= 5 && $row_count <= 7) $list_class = ' block-list_of_links__list
                         <div class="d-flex justify-content-center flex-wrap<?= $list_class; ?>">
 
                             <?php if(have_rows('links')): while(have_rows('links')): the_row(); 
-                                $image = canyon_has_photography() ? get_sub_field('image') : false;
+                                $image = get_sub_field('image');
                                 $link = get_sub_field('link');
                                 
                                 $is_popover = get_sub_field('link_or_popover');
@@ -72,7 +72,7 @@ if($row_count >= 5 && $row_count <= 7) $list_class = ' block-list_of_links__list
 <div class="block-list_of_links__pops">
     <?php while(have_rows('links')): the_row(); if(get_sub_field('link_or_popover')):
 
-    $image = canyon_has_photography() ? get_sub_field('image') : false;
+    $image = get_sub_field('image');
     $popover_title = get_sub_field('popover_title');
     $popover_content = get_sub_field('popover_content');
 

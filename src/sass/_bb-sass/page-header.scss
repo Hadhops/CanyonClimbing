@@ -118,3 +118,36 @@
         max-height: initial !important;
     }
 }
+
+// Phones: the title sits on yellow with the photo below it. There is no room
+// for the masked photo beside or behind the text.
+.page-header,
+.home .page-header{
+    @include media-breakpoint-down(md){
+        display: flex;
+        flex-direction: column;
+        aspect-ratio: auto;
+        padding: calc(var(--nav-menu-height) + 10px) 0 0;
+        background-color: $colour-yellow;
+        &:after{
+            display: none;
+        }
+        .row, .container{
+            height: auto;
+        }
+        .page-header__img{
+            order: 2;
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            margin-top: 30px;
+            img, video{
+                display: block;
+                height: 100%;
+                margin-left: 0;
+                object-fit: cover;
+            }
+        }
+    }
+}
