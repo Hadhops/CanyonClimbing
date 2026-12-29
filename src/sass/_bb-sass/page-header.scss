@@ -58,71 +58,9 @@
     }
 }
 
-.home .page-header{
-    aspect-ratio: 16 / 9;
-    margin-top: 34px;
-    position: relative;
-    background-color: $colour-l-yellow;
-    padding: var(--nav-menu-height) 0 calc(var(--nav-menu-height) * 0.15);
-    overflow: hidden;
-    *{
-        z-index: 3;
-        position: relative;
-    }
-    &__img{
-        position: absolute;
-        z-index: 1;
-        top: 0;
-        left: 0;
-        height:100%;
-        width: 100%;
-        
-        img, video{
-            z-index: 1;
-            width: 100%;
-            object-fit: cover;
-            user-select: none;
-            margin-left: 0;
-        }
-        img{
-            object-position: top;
-        }
-    }
-    &:after{
-            content: url(../canyon/static/Home-hero-mask1.svg);
-            height: 100%;
-            width: 100%;
-            top: 0;
-            left: 0;
-            position: absolute;
-            opacity: 1;
-            z-index: 2;
-        }
-    .row, .container{
-        height: 100%;
-    }
-    h1{
-        line-height: 1.1;
-        text-align: center;
-        font-size: clamp(3rem, 7vw, 8rem);
-        text-transform: initial;
-    }
-
-    &--wide{
-        h1{
-            max-width: 1045px;
-        }
-    }
-    @include media-breakpoint-down(sm){
-        height: initial !important;
-        max-height: initial !important;
-    }
-}
-
 // Phones: the title sits on yellow with the photo below it. There is no room
 // for the masked photo beside or behind the text.
-.page-header,
-.home .page-header{
+.page-header{
     @include media-breakpoint-down(md){
         display: flex;
         flex-direction: column;

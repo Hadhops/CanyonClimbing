@@ -17,9 +17,10 @@
  *
  * @param int    $image_id  Attachment ID.
  * @param string $video_url Video file URL.
+ * @param array  $attr      Extra attributes for the image.
  * @return string
  */
-function canyon_media_html( $image_id, $video_url = '' ) {
+function canyon_media_html( $image_id, $video_url = '', $attr = array() ) {
 	if ( $video_url ) {
 		$poster = $image_id ? wp_get_attachment_url( $image_id ) : '';
 
@@ -28,7 +29,7 @@ function canyon_media_html( $image_id, $video_url = '' ) {
 			. '<source src="' . esc_url( $video_url ) . '" type="video/mp4"></video>';
 	}
 
-	return $image_id ? wp_get_attachment_image( $image_id, 'full' ) : '';
+	return $image_id ? wp_get_attachment_image( $image_id, 'full', false, $attr ) : '';
 }
 
 /**
