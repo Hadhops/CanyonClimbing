@@ -574,8 +574,8 @@ body.plain-header{
             position: fixed;
             bottom: 32px;
             right: 32px;
-            width: 120px;
-            height: 120px;
+            width: 144px;
+            height: 144px;
             border-radius: 50%;
             background-color: #F2BD24;
             display: flex;
@@ -587,6 +587,10 @@ body.plain-header{
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
                         box-shadow 0.25s ease;
             z-index: 9999;
+            @include media-breakpoint-down(md){
+              width: 120px;
+              height: 120px;
+            }
         }
         @keyframes fab-spin {
         from { transform: scale(1.1) rotate(0deg); }

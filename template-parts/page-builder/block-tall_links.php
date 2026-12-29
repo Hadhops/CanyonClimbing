@@ -18,6 +18,7 @@ $is_cards = in_array('', $link_images, true);
             <?php while(have_rows('links')): the_row(); 
             
                 $image = $link_images[get_row_index() - 1];
+                $text = trim((string) get_sub_field('text'));
                 $link = get_sub_field('link');
                 $link_url = $link['url'];
                 $link_title = $link['title'];
@@ -26,7 +27,7 @@ $is_cards = in_array('', $link_images, true);
             ?>
 
                 <div class="col-lg-4 col-md-6<?php if(!$is_cards) echo ' g-0'; ?>">
-                    <a href="<?= $link_url ?>" class="d-flex tall-link<?php if(!$image) echo ' tall-link--plain'; ?>" target="<?= $link_target; ?>">
+                    <a href="<?= $link_url ?>" class="d-flex tall-link<?php if(!$image) echo ' tall-link--plain'; if($text) echo ' tall-link--has-text'; ?>" target="<?= $link_target; ?>">
                         <?= $image; ?>
                         <?php if(!$image): ?>
                             <span class="tall-link__top">
@@ -34,7 +35,12 @@ $is_cards = in_array('', $link_images, true);
                                 <span class="type-arrow" aria-hidden="true"></span>
                             </span>
                         <?php endif; ?>
-                        <h2 class="mt-auto"><?= $link_title; ?></h2>
+                        <div class="tall-link__body mt-auto">
+                            <h2><?= $link_title; ?></h2>
+                            <?php if($text): ?>
+                                <div class="tall-link__text"><p><?= esc_html($text); ?></p></div>
+                            <?php endif; ?>
+                        </div>
                     </a>
                 </div>
 

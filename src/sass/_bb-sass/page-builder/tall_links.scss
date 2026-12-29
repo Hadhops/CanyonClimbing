@@ -42,3 +42,82 @@
   }
 }
 
+// Optional secondary text under the heading. Always visible on phones, tablets
+// and touch screens; on desktop it slides up from the bottom of the card when
+// the link is hovered or reached with the keyboard.
+.tall-link{
+  &__body{
+    width: 100%;
+  }
+  .tall-link__text{
+    display: grid;
+    grid-template-rows: 1fr;
+    p{
+      min-height: 0;
+      overflow: hidden;
+      // The gap under the heading. Padding here would stop the row closing fully
+      &:before{
+        content: "";
+        display: block;
+        height: 12px;
+      }
+    }
+  }
+  &--has-text{
+    // Grow if the text needs more room than the card has
+    min-height: min-content !important;
+    @include media-breakpoint-down(md){
+      height: auto !important;
+      min-height: 300px !important;
+    }
+    // Darkens a photo so the text stays readable
+    &:not(.tall-link--plain):after{
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(0deg, rgba($black, 0.85) 0%, rgba($black, 0.5) 45%, rgba($black, 0) 100%);
+      transition: opacity 0.35s ease-out;
+    }
+  }
+
+  @include media-breakpoint-up(lg){
+    @media (hover: hover){
+      .tall-link__text{
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: grid-template-rows 0.35s ease-out, opacity 0.35s ease-out, transform 0.35s ease-out;
+      }
+      &--has-text:not(.tall-link--plain):after{
+        opacity: 0;
+      }
+      &:hover,
+      &:focus-visible{
+        .tall-link__text{
+          grid-template-rows: 1fr;
+          opacity: 1;
+          transform: none;
+        }
+        &:after{
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .tall-link__text,
+    &:after{
+      transition: none !important;
+    }
+  }
+}
+
+// Laptops (below 1400px): taller cards across the row, so opening the text on hover
+// never changes a card's height
+.site-content .block-tall_links--type:has(.tall-link--has-text) .tall-link[class]{
+  @include media-breakpoint-between(lg, xxl){
+    aspect-ratio: 4 / 5;
+  }
+}
