@@ -27,6 +27,17 @@ $show_main_menu = false !== get_field('show_main_menu', 'option');
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Tag Manager. The gtm.js event starts the container's page view triggers. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NB998NP9"></script>
+    <!-- End Google Tag Manager -->
+
     <link rel="profile" href="https://gmpg.org/xfn/11">
     <link rel="icon" type="image/png" href="<?php echo esc_url( get_template_directory_uri() . '/static/favicon.png' ); ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
