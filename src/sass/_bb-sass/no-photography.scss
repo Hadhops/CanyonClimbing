@@ -41,6 +41,27 @@ a:hover .type-arrow{
 
 // Page header
 
+// Phones: the angled yellow and black edge along the top of a header photo
+@mixin header-photo-band{
+  &:before, &:after{
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 19vw;
+  }
+  &:before{
+    background: $black;
+    clip-path: polygon(0 2vw, 38.5% 10.3vw, 100% 0, 100% 5vw, 41% 18.5vw, 0 7.7vw);
+  }
+  &:after{
+    background: $colour-yellow;
+    clip-path: polygon(0 0, 100% 0, 38.5% 11.3vw, 0 3vw);
+  }
+}
+
 .type-header{
   margin-top: 34px;
   padding: calc(var(--nav-menu-height) + 30px) 0 60px;
@@ -74,6 +95,96 @@ a:hover .type-arrow{
     }
     .type-header__rule-bottom{
       display: none;
+    }
+  }
+
+  // Other pages with an image or video: text on yellow beside the photo, with an
+  // angled black band between them. Kept shallow, so the page starts early.
+  &--split{
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .type-header__media{
+      img, video{
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    .type-header__title{
+      font-size: clamp(2.25rem, 4.2vw, 4rem);
+      line-height: 1;
+      max-width: none;
+      overflow-wrap: break-word;
+    }
+
+    @include media-breakpoint-up(md){
+      justify-content: center;
+      min-height: clamp(380px, 32vw, 500px);
+      padding: calc(var(--nav-menu-height) - 6px) 0 32px;
+
+      .container{
+        position: relative;
+        z-index: 2;
+        // Only the text side, so the photo stays clickable and the text never
+        // reaches the band
+        &>*{
+          width: 48%;
+          max-width: none;
+        }
+      }
+      .type-rule{
+        margin: 16px 0 24px;
+      }
+      .type-header__title{
+        margin: 0 0 20px;
+      }
+      .type-header__rule-bottom{
+        margin: 28px 0 0;
+      }
+      .type-header__media{
+        position: absolute;
+        // Starts below the fixed navigation bar
+        top: 48px;
+        right: 0;
+        bottom: 0;
+        width: 50%;
+        &:before, &:after{
+          content: "";
+          position: absolute;
+          z-index: 1;
+          inset: 0 auto 0 -1px;
+          width: 40%;
+        }
+        &:before{
+          background: $black;
+          clip-path: polygon(30% 0, 56% 0, 26% 46%, 64% 100%, 38% 100%, 10% 43%);
+        }
+        &:after{
+          background: $colour-yellow;
+          clip-path: polygon(0 0, 32% 0, 12% 43%, 42% 100%, 0 100%);
+        }
+      }
+    }
+
+    @include media-breakpoint-down(md){
+      padding: var(--nav-menu-height) 0 0;
+      .type-header__title{
+        margin: 10px 0 16px;
+      }
+      .type-header__rule-bottom{
+        display: none;
+      }
+      .type-header__media{
+        order: 1;
+        position: relative;
+        height: clamp(240px, 68vw, 400px);
+        margin-top: 24px;
+        @include header-photo-band;
+      }
     }
   }
 
@@ -168,22 +279,7 @@ a:hover .type-arrow{
         img, video{
           object-position: 40% 50%;
         }
-        &:before, &:after{
-          content: "";
-          position: absolute;
-          top: -1px;
-          left: 0;
-          width: 100%;
-          height: 19vw;
-        }
-        &:before{
-          background: $black;
-          clip-path: polygon(0 2vw, 38.5% 10.3vw, 100% 0, 100% 5vw, 41% 18.5vw, 0 7.7vw);
-        }
-        &:after{
-          background: $colour-yellow;
-          clip-path: polygon(0 0, 100% 0, 38.5% 11.3vw, 0 3vw);
-        }
+        @include header-photo-band;
       }
       .type-header__sub{
         order: 2;
@@ -194,6 +290,11 @@ a:hover .type-arrow{
       }
     }
   }
+}
+
+// Search results sit straight under the page header, so need their own spacing
+.search .site-main{
+  padding: calc(var(--section-spacing) * 0.5) 0 var(--section-spacing);
 }
 
 .site-content{
