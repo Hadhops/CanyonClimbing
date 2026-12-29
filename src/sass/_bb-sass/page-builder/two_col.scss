@@ -1,0 +1,8 @@
+.block-two_col{
+    // Phones: the columns stack, so the second needs space above it
+    &__second{
+        @include media-breakpoint-down(md){
+            margin-top: 40px;
+        }
+    }
+}

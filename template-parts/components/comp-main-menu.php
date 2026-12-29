@@ -1,8 +1,9 @@
 <?php 
 
-// Feature tiles for the menu, from the "Four Squares" nav menu.
-// Resolved by slug not term ID so it survives a database import.
-$box_links = wp_get_nav_menu_items( 'four-squares' ) ?: array();
+// Feature tiles for the menu, from the "Three images" nav menu.
+// Resolved by slug not term ID so it survives a database import. Falls back to
+// the menu's old name, for sites where it has not been renamed yet.
+$box_links = wp_get_nav_menu_items( 'three-images' ) ?: wp_get_nav_menu_items( 'four-squares' ) ?: array();
 $box_links = array_slice($box_links, 0, 4);
 
 ?>
@@ -22,7 +23,7 @@ $box_links = array_slice($box_links, 0, 4);
         </a>
       </div>
       
-      <div class="col-xl-3 col-4 d-flex flex-column justify-content-between">
+      <div class="main-menu__main col-xl-3 col-md-4 d-md-flex flex-column justify-content-between">
         <?php
                 wp_nav_menu( array(
                     'menu'              => 'main-menu',
@@ -39,12 +40,15 @@ $box_links = array_slice($box_links, 0, 4);
         </div>
       </div>
 
-      <div class="col-xl-6 col-8">
+      <div class="main-menu__images col-xl-6 col-md-8">
         <ul class="main-menu__box-links">
-          <?php foreach ($box_links as $box): $id = $box->ID; ?>
+          <?php foreach ($box_links as $box):
+            $id = $box->ID;
+            $box_img = wp_get_attachment_image(get_field('image', $id), 'full');
+          ?>
           <li>
-            <a href="<?= $box->url; ?>" class="box-links__content">
-                <?= wp_get_attachment_image(get_field('image', $id), 'full'); ?>
+            <a href="<?= $box->url; ?>" class="box-links__content<?= $box_img ? ' box-links__content--image' : ''; ?>">
+                <?= $box_img; ?>
                 <h3><?= $box->title; ?></h3>
                 <p><?php the_field('description', $id); ?></p>
             </a>

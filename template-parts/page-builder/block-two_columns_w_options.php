@@ -52,7 +52,7 @@ $section_class = 'block-two_col';
                         <?php endif; ?>
                     </div>
 
-                    <div class="col-md-7" style="position:relative;">
+                    <div class="block-two_col__second col-md-7" style="position:relative;">
                         <?php if($content_not_image):
                             echo "<div class='content-style'>" . $second_content . "</div>";
                         elseif($img_html):

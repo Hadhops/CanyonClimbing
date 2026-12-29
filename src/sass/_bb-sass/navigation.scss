@@ -147,6 +147,15 @@ $header-padding: 15px;
       height: auto;
       width: 290px;
     }
+    // Phones: same place and size as in the page header, clear of the close button
+    @include media-breakpoint-down(md){
+      display: block;
+      margin-top: 22px;
+      text-align: left;
+      img{
+        width: min(200px, 50vw - 12px);
+      }
+    }
   }
   
   &__box-links{
@@ -191,6 +200,14 @@ $header-padding: 15px;
           width: 100%;
           object-fit: cover;
           z-index: 1;
+        }
+        // Darkens the top left of the image, behind the title
+        &--image:before{
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          background: linear-gradient(to bottom right, rgba($black, 0.425) 0%, rgba($black, 0.34) 35%, rgba($black, 0.24) 55%, rgba($black, 0) 85%);
         }
         &:after {
           content: "";
@@ -272,6 +289,58 @@ $header-padding: 15px;
     img, svg{
       height: 100%;
       width: auto;
+    }
+    // Lines up with the menu button in the page header. The padding makes it
+    // easier to tap.
+    @include media-breakpoint-down(md){
+      top: 24px;
+      right: 12px;
+      height: 46px;
+      padding: 8px 0;
+    }
+  }
+}
+
+// Phones: one column of links, then images, then the address and hours. The
+// links column gives up its own box so the images can sit between its contents.
+.main-menu{
+  @include media-breakpoint-down(md){
+    .row{
+      height: auto;
+      // Room to scroll the hours clear of the floating button
+      padding-bottom: 170px;
+    }
+    ul{
+      height: auto;
+    }
+    &__main{
+      display: contents;
+    }
+    .main-menu__links,
+    .menu-footer{
+      box-sizing: border-box;
+      width: 100%;
+      padding: 0 15px;
+    }
+    .main-menu__links{
+      margin-bottom: 24px;
+      li{
+        margin-bottom: 6px;
+      }
+    }
+    &__images{
+      order: 1;
+    }
+    &__box-links li{
+      height: 130px;
+      margin-bottom: 12px;
+      .box-links__content{
+        padding: 18px 15px;
+      }
+    }
+    .menu-footer{
+      order: 2;
+      margin-top: 20px;
     }
   }
 }
