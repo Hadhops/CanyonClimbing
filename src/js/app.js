@@ -19,8 +19,23 @@ const loadHandler = () => {
 }
 document.addEventListener('DOMContentLoaded', loadHandler)
 
+// The refresh below cancels the browser's own smooth scroll to a #link in the
+// address, so go to the section once everything is measured. Skipped for
+// reload and back/forward, where the browser restores the last position.
+const scrollToHash = () => {
+  const [navigation] = performance.getEntriesByType('navigation')
+  if(!location.hash || (navigation && navigation.type !== 'navigate')) return
+
+  let id = location.hash.slice(1)
+  try { id = decodeURIComponent(id) } catch(e) {}
+
+  const target = document.getElementById(id)
+  if(target) target.scrollIntoView({ behavior: 'instant', block: 'start' })
+}
+
 window.onload = function () {
   ScrollTrigger.refresh(true)
+  scrollToHash()
 }
 
 // run all scripts on resize.
