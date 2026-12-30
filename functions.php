@@ -117,7 +117,7 @@ function waiver_fab_html() {
     // Short wording repeats ("BOOK NOW • BOOK NOW •") so the ring stays
     // evenly filled instead of spreading a few letters far apart.
     $repeats = max( 1, (int) ceil( 14 / ( mb_strlen( $text ) + 3 ) ) );
-    $ring    = implode( ' ', array_fill( 0, $repeats, esc_html( $text ) . ' &#8226;' ) );
+    $ring    = implode( ' ', array_fill( 0, $repeats, esc_html( $text ) . ' &#8226;' ) ) . '&#160;';
 
     $attrs = 'class="waiver-fab" href="' . esc_url( $url ) . '" aria-label="' . esc_attr( $label ) . '"';
     if ( $lightbox ) {
@@ -134,8 +134,8 @@ function waiver_fab_html() {
                     d="M 60,60 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/>
             </defs>
             <?php /* textLength spreads any wording evenly around the whole circle. */ ?>
-            <text font-size="20" font-weight="500" fill="black" letter-spacing="1">
-                <textPath href="#fab-text-circle" startOffset="0%" textLength="236" lengthAdjust="spacing"><?= $ring; ?></textPath>
+            <text font-size="16" font-weight="500" fill="black" letter-spacing="1">
+                <textPath href="#fab-text-circle" startOffset="0%" textLength="234" lengthAdjust="spacing"><?= $ring; ?></textPath>
             </text>
             <?php if ( $icon_url ) : ?>
             <image href="<?= esc_url( $icon_url ); ?>" x="45" y="45" width="30" height="30" preserveAspectRatio="xMidYMid meet"/>
